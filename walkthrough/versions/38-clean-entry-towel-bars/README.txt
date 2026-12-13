@@ -1,0 +1,1 @@
+Version 38: Targeted removal of scanned towel racks/towels below the two restored closet-entry mirrors; rebuilt two small 14-inch brushed-metal towel bars with circular rosettes and standoffs on the vanity-facing wall surfaces. Original scan unchanged. Five PNGs carried-forward concept references, not renders of this geometry update.

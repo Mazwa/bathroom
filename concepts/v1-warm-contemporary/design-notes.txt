@@ -1,0 +1,43 @@
+BATHROOM REMODEL — CONCEPT 01
+Warm contemporary with a quiet Japanese influence
+
+DESIGN INTENT
+The exterior's wood siding, horizontal lines and wooded setting, together with the interior's natural wood cabinetry and simple geometry, suggest a warm contemporary direction. Preserve the character of the wood ceiling, doors and window trim. Introduce a calmer material palette throughout the four connected spaces.
+
+PALETTE AND WHY
+Pale warm limestone-look porcelain: brightens the suite and replaces the visually busy mix of slate and small beige tiles with a cohesive background.
+Natural oak cabinetry: relates to the house's existing wood without requiring every wood species to match exactly. Use a warm, restrained finish selected against the existing trim.
+Ivory walls and countertops: soften the contrast with the wood and give the rooms a brighter, quieter appearance.
+Brushed nickel: a restrained finish that connects to existing silver hardware and works with the warm materials.
+Clear glass: opens sightlines while preserving the shower's existing boundary.
+Warm white lighting: replaces the red cast seen in the vanity photos and brings consistency to the suite.
+
+ROOM PROPOSALS
+01 Tub: remove the raised corner tub deck; place an oval freestanding white tub in the same window corner, with a separate tub filler. Retain both windows and the frosted-glass wood door.
+02 Shower: retain location, high window and wood ceiling; install an overhead rainfall head, three wall body sprays, separate controls and a handheld. Replace glass block with clear glass. Retain the existing right-wall recess/opening and grab-bar function.
+03 Toilet: retain the toilet location and door; use a streamlined floor-mounted toilet, matching stone-look flooring, and oak storage fitted into the existing shelving recess.
+04 Vanity: retain two sinks and the clerestory window; use oak drawer cabinetry, an ivory quartz top, undermount basins, a continuous mirror below the window, and restrained linear lighting.
+05 Closet: retain parallel storage runs and the narrow aisle; upgrade to fitted oak shelves, drawers, hanging sections and integrated lighting. Keep the ceiling hatch accessible and the mirror in its existing position.
+
+SCOPE ASSUMPTIONS AND IMAGE LIMITS
+The large covered feature beside the shower is assumed to be a separate pool/spa and retained. Its function and intended scope need confirmation in the next review.
+These are AI-generated visual concepts based on the supplied photos, not measured plans. The room locations and principal openings are retained, but precise dimensions, clearances and fixture details may vary between renderings. Use the dedicated shower image as the reference for the new shower fixtures; the tub view's cropped shower edge is illustrative.
+Tub dimensions, door swing, cleaning access, glazing details, shower drainage and the services needed for the rainfall head/body sprays remain to be established from measurements and contractor review before product selection.
+No products, prices or construction specifications have been selected in this concept round.
+
+SOURCE PHOTO INDEX
+IMG_4964.JPEG: exterior/style reference
+IMG_4977.JPEG: living area/style reference
+IMG_4970.JPEG: overall bathing room and covered pool/spa context
+IMG_4971.JPEG: tub edit target
+IMG_4972.JPEG: shower edit target
+IMG_4973.JPEG: toilet edit target
+IMG_4974.JPEG: connecting spaces/context
+IMG_4975.JPEG: vanity edit target
+IMG_4976.JPEG: closet edit target
+
+REVISION APPROACH
+Keep this first concept and all original photos unchanged. Save revisions in a new version folder, including full changes of style if requested. Review the overall palette first, then individual rooms, cabinetry and fixtures.
+
+GENERATION
+Created with the built-in image generation tool. Exact prompts are saved in generation-prompts.json.

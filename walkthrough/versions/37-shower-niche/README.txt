@@ -1,0 +1,1 @@
+Version 37: Recessed 18x30-inch niche centered below rainfall showerhead. 110mm depth, tiled back/reveals/sill, one central tile shelf, five toiletry bottles. Lower sill 850mm above floor. Real aperture cut in replacement wall and original scan mask. Five PNGs carried-forward concept references, not renders of this geometry update.

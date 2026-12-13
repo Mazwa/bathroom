@@ -1,0 +1,1 @@
+Version 32: Tub 4 rotated 180 degrees from version 31 (225 degrees total), reversing its drain/overflow end while retaining diagonal footprint and wall clearance. Five PNGs carried-forward concept references, not renders of this geometry update.

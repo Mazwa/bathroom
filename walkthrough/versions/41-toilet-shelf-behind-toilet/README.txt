@@ -1,0 +1,1 @@
+Version 41: Shelf moved from adjacent Z wall to positive-X wall directly behind toilet. Same shelf dimensions/material/height, long edge now along Z and centered on toilet. Five PNGs carried-forward concept references, not renders of this geometry update.

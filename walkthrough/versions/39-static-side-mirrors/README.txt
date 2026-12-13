@@ -1,0 +1,1 @@
+Version 39: Four secondary mirrors replaced with gray MeshBasicMaterial planes, no Reflector instances or reflection render targets for those surfaces. Main vanity mirror remains reflective. Five PNGs carried-forward concept references, not renders of this material update.

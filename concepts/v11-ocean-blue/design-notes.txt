@@ -1,0 +1,17 @@
+﻿MORNING SKY BLUE — revised in place
+
+WALLS
+Large horizontal rectangular tile replaces previous tile layouts. Design target approximately 12 by 24 inches, long side horizontal, with quiet matching grout. The same light color continues across the sauna wall around its clear door and window. Sauna interior stays wood. Low divider is faced in matching color, retaining its pale stone cap and short frosted glass.
+Wall color: LIGHT clear SKY BLUE #BBDFF0, bright cheerful airy blue, no navy or dark blue.
+
+FLOOR RECOMMENDATION
+Use a much paler, less saturated relative of the wall color rather than the previous beige-gray. very pale desaturated BLUE-GRAY, a light blue-tinted mineral neutral approximately #D3DFE5, noticeably related to sky-blue walls but quieter and less saturated; no beige or brown. A matte mineral appearance gives the floor a quieter role than the luminous walls. The shower floor belongs to the same color family as the rest of the bathing-room floor; smaller coordinated modules distinguish the shower without an unrelated colored patch. Large rectangular tiles in the dry area; smaller rectangular horizontal-course shower mosaic is the design intent. Rendered module dimensions are illustrative. Actual tile finish and shower layout require product and installation review.
+
+TRANSITION
+Keep the new tinted floor within the bathing/pool room for this round. At the doorway, transition cleanly to the neutral greige floor in the rest of the suite; use the existing threshold line and pale stone/wood trim to make the change intentional. Oak, ivory surfaces and nickel continue across both spaces. A pale seafoam or sky-blue towel or ceramic can echo the bathing-room color near the vanity. Closet stays neutral. The three other room photos retain their existing neutral floor.
+
+FILES
+Both tub and shower images replaced in place at user request. Toilet, vanity and closet images retained unchanged. Folder contains all five current images. Existing folder names retained for stable links. Current built-in image-generation prompts saved in generation-prompts.json.
+
+These are visual concepts; exact color and tile dimensions remain to be established from physical samples and measured design.
+

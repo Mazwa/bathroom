@@ -1,0 +1,88 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';
+import {applyScanMasks} from './door.js';
+import {getFixtureLayout,createFixedShowerheads,getSpaLayout,createSpaFixtures,getSideHeadPose} from './fixtures.js';
+import {createSoakingTub,createCleanTubCeiling} from './soaking-tub.js';
+import {getWaterSources,traceWaterJet,createShowerWater} from './water.js';
+import {createToiletCabinet,CABINET} from './toilet-cabinet.js';
+const obj=fs.readFileSync(new URL('../obj/12_6_2026.obj',import.meta.url),'utf8');
+const material=fs.readFileSync(new URL('../obj/12_6_2026.mtl',import.meta.url),'utf8');
+for(const match of material.matchAll(/^map_Kd (.+)$/gm))assert(fs.existsSync(new URL('../obj/'+match[1].trim(),import.meta.url)));
+const scan=new OBJLoader().parse(obj);let triangles=0;
+scan.traverse(o=>{if(o.isMesh){triangles+=o.geometry.attributes.position.count/3;o.material.side=THREE.DoubleSide;}});
+assert(triangles>100000);scan.updateMatrixWorld(true);
+const box=new THREE.Box3().setFromObject(scan);assert(box.max.y>1.5&&box.min.y<0);
+const ray=new THREE.Raycaster(new THREE.Vector3(-1.25,.82,.4),new THREE.Vector3(-.25,0,-2.4).normalize());
+assert(ray.intersectObject(scan,true).length>0,'Starting view must face scanned geometry');
+const originalPositions=scan.children[0].geometry.attributes.position.array.slice(0,9);
+const remodel=scan.clone(true);remodel.visible=false;
+assert.deepEqual(scan.children[0].geometry.attributes.position.array.slice(0,9),originalPositions);
+const design=JSON.parse(fs.readFileSync(new URL('design.json',import.meta.url),'utf8'));
+assert(Array.isArray(design.objects)&&Array.isArray(design.scanMasks)&&Array.isArray(design.measurements));
+if(design.openBathroom){
+  const counts=scan.children.map(o=>o.geometry.attributes.position.count);
+  applyScanMasks(remodel,design.scanMasks);
+  let removed=0;remodel.children.forEach((o,i)=>{assert.notEqual(o.geometry,scan.children[i].geometry);assert.equal(scan.children[i].geometry.attributes.position.count,counts[i]);removed+=(counts[i]-o.geometry.index.count)/3;});
+  assert(removed>10000&&removed<triangles/2,`Unexpected demolition size: ${removed}`);
+  assert.equal(design.objects.length,0,'Door must not be rebuilt');
+  for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/02-open-bathroom/'+file,import.meta.url)));
+  console.log(`PASS: ${removed.toLocaleString()} triangles omitted only in remodel; original geometry unchanged; no door replacement; five room references preserved.`);
+}
+console.log(`PASS: ${triangles.toLocaleString()} scan triangles, texture paths, starting sightline, original preservation and remodel manifest.`);
+for(const scale of [1,2]){
+  const layout=getFixtureLayout(scale),close=(a,b)=>assert(Math.abs(a-b)<1e-9);
+  close((.88-layout.showerX[0])*scale,.4572);
+  close((1.87-layout.showerX[1])*scale,.1524);
+  close((.78-layout.halfWall.left)*scale,.6096);
+  assert.equal(layout.wetFloor.maxZ,-1.46,'Mosaic must end at the existing wet/dry boundary');
+  const heads=createFixedShowerheads(scale);heads.updateMatrixWorld(true);
+  const headMeshes=heads.children.filter(o=>o.name.endsWith('fixed showerhead'));assert.equal(headMeshes.length,2);
+  headMeshes.forEach((o,i)=>close(o.position.x,layout.showerX[i]));
+  assert(new THREE.Box3().setFromObject(heads).min.y>-.812+1.75/scale,'No slide bars or low-hanging hoses');
+  for(const side of ['Left','Right']){const flange=heads.getObjectByName(side+' wall flange'),arm=heads.getObjectByName(side+' short wall arm');close((flange.position.y+.812)*scale,2.0574);close(arm.position.y,flange.position.y);}
+  close(getSideHeadPose(0,scale).center.y,layout.sideArmY-.1075/scale);
+  heads.traverse(o=>assert(!o.geometry?.isTubeGeometry,'No hoses'));
+}
+for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/04-mosaic-fixed-showers/'+file,import.meta.url)));
+console.log('PASS: calibrated 18-inch and 6-inch head shifts, 24-inch wall extension, fixed heads without rails or hoses, wet/dry floor boundary and five version references.');
+for(const scale of [1,2]){
+  const spa=getSpaLayout(scale),base=getFixtureLayout(scale),close=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} != ${b}`);
+  close(spa.centerX,(base.showerX[0]+base.showerX[1])/2);
+  spa.sprays.forEach((p,i)=>{close(p.x,spa.rainfall.x);close((p.y-spa.floor)*scale,[.6096,.9144][i]);assert(p.z<base.halfWall.back);assert(p.y<base.halfWall.top);});
+  const tub=createSoakingTub(scale);tub.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(tub),size=box.getSize(new THREE.Vector3());
+  close(size.x*scale,.9652);close(size.z*scale,1.3462);close(size.y*scale,.762);
+  assert(box.min.x>-1.95&&box.min.z>-2.955,'Tub must clear both corner walls');
+  assert(box.max.x<base.halfWall.left,'Tub must clear the extended half wall');
+  assert.equal(tub.userData.rotatedFromOriginalDegrees,90);
+  const fittings=createSpaFixtures(scale);assert(fittings.children.some(o=>o.name==='Center rainfall showerhead'));assert.equal(fittings.children.filter(o=>o.userData.heightAboveFloorMeters).length,2);
+  const geometry=tub.getObjectByName('Hollow freestanding soaking tub shell').geometry;assert([...geometry.attributes.normal.array].every(Number.isFinite));
+}
+assert(createCleanTubCeiling().name.includes('bars removed'));
+for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/05-soaking-tub-rainfall/'+file,import.meta.url)));
+console.log('PASS: 53 x 38 x 30-inch tub geometry and corner fit, 90-degree orientation, centered rainfall head and opposing 24/36-inch body spray centers.');
+assert(getSideHeadPose(0).direction.x>0&&getSideHeadPose(1).direction.x<0,'Side heads must aim toward the center');
+const sources=getWaterSources();assert.equal(sources.length,5);
+for(const source of sources){const start=new THREE.Vector3(...source.position),velocity=new THREE.Vector3(...source.direction).multiplyScalar(source.speed),hit=traceWaterJet(start,velocity);assert(Number.isFinite(hit.time)&&hit.time>0);assert(hit.point.y>=-.812-1e-7);assert(hit.point.x>=-1.95001&&hit.point.x<=1.96601);assert(hit.point.z>=-2.95501);}
+const water=createShowerWater();assert.equal(water.userData.sourceCount,5);assert(water.userData.jetCount>100);
+const dropMesh=water.getObjectByName('Moving refractive water droplets'),before=dropMesh.instanceMatrix.array.slice(0,16);water.userData.update(.2);assert.notDeepEqual(dropMesh.instanceMatrix.array.slice(0,16),before);assert([...dropMesh.instanceMatrix.array].every(Number.isFinite));
+const cabinet=createToiletCabinet();assert.equal(cabinet.children.filter(o=>o.name==='Floating oak shelf').length,3);assert.equal(cabinet.children.filter(o=>o.name==='Shaker cabinet door').length,2);assert(cabinet.getObjectByName('White quartz countertop'));assert(CABINET.front>1.0&&CABINET.right<-1.255);
+for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/06-water-toilet-cabinet/'+file,import.meta.url)));
+console.log('PASS: inward head aim, five water sources, gravity/room impacts, animated droplet matrices, quartz cabinet and three shelves, preserved version references.');
+
+// Preserve the original vanity above its separately replaced floor.
+let vanityTriangles=0;
+remodel.children.forEach((mesh,k)=>{
+ const p=scan.children[k].geometry.attributes.position,kept=new Set(mesh.geometry.index.array);
+ for(let i=0;i<p.count;i+=3){const c=new THREE.Vector3();for(let j=0;j<3;j++)c.add(new THREE.Vector3().fromBufferAttribute(p,i+j));c.divideScalar(3);
+ if(c.x < -2.08 && c.x > -4.1 && c.z > -2.15 && c.z < -.3 && c.y > -.68){assert(kept.has(i),'Vanity scan geometry must be preserved');vanityTriangles++;}
+ }
+});
+assert(vanityTriangles>1000);
+for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/07-entry-cleanup-shorter-tub/'+file,import.meta.url)));
+console.log(`PASS: ${vanityTriangles.toLocaleString()} original vanity triangles retained; five revision 07 references present.`);
+
+for(const file of ['01-tub.png','02-shower.png','03-toilet.png','04-vanity.png','05-closet.png'])assert(fs.existsSync(new URL('versions/08-shower-arms-81-inches/'+file,import.meta.url)));
+console.log('PASS: both side wall pipe centerlines at 81 inches above floor at both calibration scales.');
+

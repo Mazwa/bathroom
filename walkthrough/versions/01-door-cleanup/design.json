@@ -1,0 +1,7 @@
+{
+  "name": "Door cleanup 01",
+  "description": "Door cleanup: straight wood frame, smooth frosted glass and rebuilt brass hardware. B compares with the untouched scan.",
+  "scanMasks": [{"min": [-2.14, -0.813, -1.56], "max": [-1.025, 1.255, -1.20]}],
+  "objects": [{"type": "frosted-door", "name": "Rebuilt frosted-glass door", "size": [0.92, 2.025, 0.044], "position": [-1.565, 0.2175, -1.405]}],
+  "measurements": []
+}

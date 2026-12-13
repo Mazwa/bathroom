@@ -1,0 +1,1 @@
+Version 33: Tub 4 rotated 90 degrees from version 32, long axis across the corner from wall to wall rather than along the diagonal into the room. 50mm wall clearance retained. Five PNGs carried-forward concept references, not renders of this geometry update.

@@ -1,0 +1,114 @@
+BATHROOM REMODEL SESSION HANDOFF
+Saved 2026-12-08. Read this file and AGENTS.md before continuing.
+
+CURRENT STATE / NEXT SESSION
+Latest update 2026-12-12: Project prepared for GitHub repository https://github.com/Mazwa/bathroom with full photos, concepts, original scan and revision history. scripts/build-pages.mjs builds portable static viewer into ignored _site/. .github/workflows/pages.yml runs checks and deploys runtime only to https://mazwa.github.io/bathroom/. GitHub Pages enabled with workflow publishing. Local server/source unchanged. New commits pushed to main redeploy.
+
+Latest update 2026-12-12: Revision 60 extends shared hardwareFinish to vanity.js metal and walk-in-one.js metal (all three configurations and accessories). Selector now labeled Hardware finish - shower, tub, closet & vanity. Stored bronze choice applies on reload, exact original finish restoration tested. Full npm check passed. Snapshot walkthrough/versions/60-bronze-closet-vanity/ has all five carried-forward reference PNGs. Refresh viewer.
+
+Latest update 2026-12-12: Revision 59 adds Chrome / Burnished bronze selector under tub options. settings.hardwareFinish persists; hardware-finish.js applies only explicitly tagged bathHardware materials. Covers all shower/tub fixture metal and accessories, all tub drains, sauna metal. Exact chrome restoration tested; full npm check passed. Snapshot walkthrough/versions/59-bronze-hardware/ contains all five carried-forward reference PNGs. Refresh viewer for selector.
+
+Latest update 2026-12-12: Revision 58 adds a small six-inch chrome hand towel ring left (+Z when facing wall) of tub faucet, 430mm from spout, in createTubFiller() in sauna.js. Full npm check passed. Snapshot walkthrough/versions/58-tub-towel-ring/ has all five carried-forward reference PNGs. Refresh viewer. Oval remains 52.25 x 31.55 inches.
+
+Latest update 2026-12-12: Revision 57 enlarges oval Tub 5 to 52.25 x 31.55 x 25.98 inches (5 inches longer, 4 wider). Same long-axis orientation as Tub 1; retains both 50mm wall clearances. Basin/base grow accordingly. Other tub options unchanged. Full npm check passed. Snapshot walkthrough/versions/57-larger-oval-tub/ includes all five carried-forward concept references. Refresh viewer to load.
+
+Latest update 2026-12-12: Revision 56 adds Tub 5 - Oval, a generic hollow elliptical concept, 47.25 x 27.55 x 25.98 inches, matching Tub 1 placement and long-axis orientation. Tub options 1-4 preserved. Full npm check passed; verified selected oval in Chrome. Snapshot walkthrough/versions/56-oval-tub/ includes all five carried-forward concept reference PNGs (not current 3D renders). Low rendering quality remains selected in Chrome. Resume http://localhost:8080/?view=remodel&focus=tub&revision=56
+
+
+Latest update: Revision 55 optimizes viewer; no design changes. performance.js quality profiles: Balanced default DPR<=1/2.1M pixels/45fps/512x256 mirror; Low 1M pixels/30fps/static mirror/no shadows/simple glass; High old DPR<=2/60fps/1024x512 mirror. Rendering quality selector above Lighting, saved in settings.renderQuality. Idle rendering skipped unless visible water (including mirror) needs animation; background tabs pause work. User browser currently Low after UI verification; attempted restore did not change selector. Full checks passed; no measured FPS benchmarks. Snapshot walkthrough/versions/55-viewer-performance/ has all five carried-forward concept references. Resume http://localhost:8080/?view=remodel&focus=closetDetails&closetConfig=3&revision=55
+
+Latest update: Revision 54 corrects Configuration 3: middle B2 has tilt-out hamper BELOW shirt hanging rod (82in), no upper folded-storage shelves. Far-right entry B3 restored to full-height adjustable shelving. Both towers and configurations 1/2 unchanged. Full checks passed. Snapshot walkthrough/versions/54-hamper-shirts-and-end-shelves/ with five carried-forward reference PNGs. Resume http://localhost:8080/?view=remodel&focus=closetDetails&closetConfig=3&revision=54
+
+Latest update: Revision 53 moves Configuration 3 hamper one cubby left when facing B wall: middle B2 now hamper, entry B3 double hang. Bay positions/widths and both towers preserved. Configurations 1/2 unchanged. Full checks passed, including new placement and toggle checks. Snapshot walkthrough/versions/53-hamper-next-cubby/ has five carried-forward concept references. Resume http://localhost:8080/?view=remodel&focus=closetDetails&closetConfig=3&revision=53
+
+Latest update: Revision 52 removes Configuration 3 shelf corner crease using single extruded L outlines. Left return front is x=-2.4806, aligned with adjacent cubby shelf (25mm shallower). Full checks passed; visually inspected in Chrome. Snapshot walkthrough/versions/52-seamless-corner-shelves/ contains all five carried-forward reference PNGs. Resume http://localhost:8080/?view=remodel&focus=closet&closetConfig=3&revision=52
+
+Latest update 2026-12-09: Revision 51 adds Configuration 3, based on Configuration 2, with L-shaped back shelves returning along plan-left (+X) wall to meet A run at z=1.20. This explicitly requested corner return overrides prior clear-approach preference for Configuration 3 only. Configurations 1 and 2 remain unchanged. Seven shelf levels, open elbow (no right back-unit side panel), same wood. Both towers remain identical. UI, persistence and URL closetConfig=3 supported. Full npm check passed; visually inspected in Chrome. Snapshot walkthrough/versions/51-closet-l-shaped-storage/ includes five carried-forward concept PNG references. Current resume URL http://localhost:8080/?view=remodel&focus=closet&closetConfig=3&revision=51
+
+Historical revision 50 notes:
+Update: latest revision 50 corrects hamper to tilt OUTWARD (+0.45 radians around local X). World-space top edge moves +X toward aisle. Checks passed. Latest snapshot walkthrough/versions/50-hamper-outward-tilt/. Resume URL http://localhost:8080/?view=remodel&focus=closetDetails&closetConfig=2&revision=50
+
+Previous handoff context:
+The latest completed work is revision 49: revised closet Configuration 2 with accessible, wide back shelving. User's last design request was to implement the better corner layout after finding the earlier corner shelving awkward. Completed, visually inspected in Chrome, and all checks passed. No design work is pending. The current request was to save this handoff for resuming later.
+Live source: walkthrough/ (not concepts/ and not a historical versions folder).
+Latest snapshot: walkthrough/versions/49-accessible-closet-back-storage/.
+Best resume URL:
+http://localhost:8080/?view=remodel&focus=closet&closetConfig=2&revision=49
+The revision query is a cache/identification marker, NOT a historical version loader. All these URLs run the current live files. Historical source snapshots are in walkthrough/versions/.
+
+START / VERIFY
+Double-click Start Bathroom.cmd, or run npm --prefix walkthrough start from project root. Server binds only to 127.0.0.1:8080. It may still be running when resuming; check first to avoid port conflicts. If starting a background helper in PowerShell, use Start-Process -WindowStyle Hidden. No upload, hosting, or account required.
+Validation: npm --prefix walkthrough run check
+Last full check PASSED after revision 49.
+Stack: vanilla JavaScript, Three.js 0.187, WebGL, native ES modules, local Node HTTP static server. Dependencies in walkthrough/node_modules. No React or build step.
+B toggles original/remodel at same camera; M measurements; WASD/mouse; Shift faster; Esc releases pointer; fly Q/E. Drag-to-look works without pointer lock.
+Setup persists in localhost browser localStorage key bathroom-studio-setup-v1: scale, eye height, measurements, lighting, tub option, closet configuration, etc. Default scan scale 1 unit=1 meter; measurements are scan estimates. Modeled floor y=-.812, walking floor default -.83.
+
+USER PREFERENCES / VERSION PRESERVATION
+Original scan and photos must remain intact. Follow AGENTS.md. Preserve old versions. Every snapshot contains five PNG references: 01-tub.png, 02-shower.png, 03-toilet.png, 04-vanity.png, 05-closet.png.
+IMPORTANT: Existing walkthrough snapshots copy forward concept PNGs as references; they are NOT renders of the current 3D changes. Their README files explicitly say so. Do not claim these PNGs depict current geometry. Before edits, save changed live files under new version's before/ and snapshot final source. User can explicitly request in-place revisions.
+Current beige sample material is sample_tile.jpeg: 12x24 inches, horizontal long side, 1/3 offset. Wet shower/tub floor is matching beige 2x2-inch mosaic per explicit later user request. Maintain originally painted areas, except explicit sauna ceiling-height tile override.
+User dislikes repeated confirmation questions. Act on clear authorized changes. No agent delegation unless explicitly requested.
+
+CLOSET ORIENTATION -- CRITICAL, DO NOT MIRROR
+Actual closet is clothes-filled room next to toilet, x[-4.18,-2.075], z[-.4,1.94]. NOT stale mirrored scan area x[-6,-4]. closet.js is old unused code; do not use it.
+Closet plans: closet_design_pdf.pdf, Walk In 1 only, PDF pages 2-4. Vanity is BELOW the plan; entrance at bottom, back at top. Plan LEFT is positive world X (~-2.13); plan RIGHT is negative world X (~-4.04). Fixed back-right corner occupies x[-4.18,-3.10], z[1.62,1.96]. Cannot remove/move this wall. Closet entrance faces +Z.
+walk-in-one.js exports WALK_IN_1, FIXED_CLOSET_CORNER, closetPlanToWorld, createWalkInOne(configuration=1). Configuration 1 stays exactly preserved. Both drawer/upper-door towers MUST remain unchanged in both configs (geometry, position, orientation).
+Configuration 1: A (plan left) front drawer tower, double-hang, double-hang, long-hang. B (plan right) front shelves, double-hang, back drawer tower. Towers have five drawers each, paired upper doors. 14-inch-depth cabinetry, 86-inch top, 8-inch lower clearance, vanity wood.
+Full-length static gray mirror: x=-3.38, z=1.605, 20x66 inches, faces entrance (normal -Z) on fixed back-right wall. No rendered reflections.
+Two restored 24-inch painted entry returns at z=-.35 hide cabinet ends; center passage ~29 inches. Small gray mirrors and clean 14-inch metal towel bars face vanity. Do not remove these when editing closet.
+
+CLOSET CONFIGURATION 2 -- CURRENT REVISION 49
+Buttons Configuration 1 / Configuration 2; selection persists. URL closetConfig=1 or 2 overrides stored selection at load. Hidden config geometry is excluded from ray picking and walking collision by visibleInScene() in app.js. Preserve this filtering.
+Both towers are the exact same meshes/poses as config 1 (tests verify).
+B front shelf bay becomes a tilt-out wood hamper with fabric bin and shelves above; default open. Button Open/Close tilt-out hamper, or click hamper face. Rotation +0.45 radians when open (corrected in revision 50). g.userData.hamper API setOpen/toggle. B middle hanging and rear tower unchanged.
+A run: front tower stays; remaining two bays become double-hang and wear-again. A run now ENDS at z=1.20. Width of the two movable bays split evenly between tower end and 1.20.
+Wear-again bay: 6-inch-diameter half-round wooden saddle for draped pants, dedicated short shirt rail above, example garments, lower shoe shelf. Do not regress to a thin sharp rod; user requested wide rounded surface.
+Back storage: x[-3.08,-2.15], z[1.62,1.94], width .93m (~37in), depth .32m, faces entrance. Shelves from floor+.2032 to y1.37, shoes, baskets, folded linens, warm top LED. 420mm clear APPROACH beyond end of side run. This is NOT the overall main aisle width. Back unit fills rear alcove beside mirror without crossing fixed wall.
+Reason revision 48 failed: narrow independent shelf tower was wedged beside mirror while adjacent side long-hang bay continued to back wall, producing blind-corner access. Revision 49 removes that terminal long-hang bay, shortens/reallocates side bays, widens back shelving, and leaves approach space. Do not recreate blind L corner by extending side bays all the way back.
+closet-accessories.js creates hamper, rewear station, and rear storage. walk-in-one.js assembles shells/modules/LEDs and config APIs. Existing LED toggle/dimmer controls active config. Floor strips under both runs; undershelf lights; dimmed overhead fill. Config 2 has extra upper rear LED. Both configs are built at load but only selected is visible.
+
+CURRENT BATHROOM / FIXTURES
+Original frosted door removed; original tub, raised platform and glass half wall removed. New solid tiled half wall length extended24in. Its top y=.622 now matches original scan top (~1.5in lower than initial .66). Body sprays centered opposite rainfall, 24/36in above floor.
+Side showerhead wall pipes81in above floor; heads angle12deg inward, no rails or hoses. Rainfall center. FIVE water sources total: 2 sides + rainfall + 2 body sprays. User requested additional center fixed head in rev45 but UNDID it in46. Do not add it back.
+shower-niche.js: recessed18x30in niche centered below rainfall, one middle shelf, five bottles,110mm depth, sill850mm above floor. Real opening in replacement wall AND original scan mask.
+Sauna: clear frameless glass door/window, lightwood interior. No applied wood trim. Window had4in right shift +2in expansion each edge. Pool-facing wall uses ORIGINAL tile. Shower-facing wall tile explicitly extended to sloped ceiling in44: polygon top from(z=-3.08,y1.545)to(z=-1.48,y2.03). Preserve that override.
+Towel rack on shower back wall centered x-.29,y.60,z-2.84: two blue towels color#3c8dbd. Compact shower control7x3in above towels, shifted6inright2inup from earlier location, toggles water.
+Old towel wall beside toilet entrance rebuilt painted at x-.715,z-.315. Metal robe hook with blue robe matching towel body/trim on shower-facing side. towels.js.
+Tub faucet wall filler: x=-1.95,y=.11,z=-2.2943, outlet justinside originalTub1 basin; flange3inclearofsidewindowtrim. Compact7x3in visual tub control above at y+.25, facing+x. Faucet stays fixed across tub selections (not dynamically moved).
+Toilet is Kohler Veil-style modeled approximation. Center(-.86,.65), yfloor-.812, rotationY pi/2, faces -X; its REAR wall is positiveX x=-.405, not zbackwall. Shelf above toilet on that positiveXwall, size .23x.035x.86, center(-.533,.58,.65). Don't put it back on adjacent Z wall. Toilet door restored openagainstoriginalsidewall: hinge(-1.985,-.315),openangle-pi/2, originaloak6panels.
+Toilet alcove lowercabinet plus TWO floatingwood shelves (highest removed), beigeivoryquartz and matchingwood. Cabinet bounds x[-2.025,-1.305],z[1.275,1.755].
+Vanity modeled after vanity.png: warmmediumbrownflatfront,4center drawers,4doors,2whiteundermounts,squarefaucets. Height raised in40 to countertop y=.102 ->36inabovefloor. Cabinetfront/sides stretchedup;plinthfixed. Keep raised height.
+Counter coloring on both vanity and toilet from concepts/v14-closet-floor-transition/04-vanity.png: warm ivory with fine beige/gold veining. Shared createReferenceQuartz() in cabinet-materials.js. Wood shared createReferenceWood().
+Only MAIN vanity mirror renders reflections. Both vanity side mirrors, both small closet-entry mirrors, full-length closet mirror are gray MeshBasic rectangles (#91999d), to reduce GPU cost. Keep them static.
+Pool cover ORIGINAL tan appearance. Blue recoloring in42 explicitly UNDONE43. pool-cover.js remains unused; verify.mjs still tests it as a helper but app does NOT import/call it. Do not mistake that passing helper test for active recoloring.
+New tile/oldtile transition aligns former towel wall z=-.3375; toilet/closet/vanity new tile, old mainaisletile extends up to this line. Original pool-side tile preserved.
+
+SOURCE MAP
+app.js: loading, original/remodel, picking/navigation, settings, tub/closet selection, camera presets, UI.
+remodel.js: assembled replacement surfaces and room fixtures; masks design.json affect original clone only.
+door.js applyScanMasks(): removes triangle centroids in AABBs, globally respects preserve zones for fixed closet corner. Original scan never modified.
+fixtures.js: shower poses, halfwall/tub/floor layout.
+soaking-tub.js: hollow detailed tub and selectable options.
+water.js: five animated emitters, droplets/jets/splashes.
+walk-in-one.js / closet-accessories.js: current closets.
+vanity.js / cabinet-materials.js / toilet-cabinet.js / toilet.js: cabinetry, mirrors, toilet and door.
+sauna.js / towels.js / shower-control.js / shower-niche.js: accessories.
+lighting.js / materials.js: PMREM environment, area/sunlights, shadows, ACES, sample tile PBR + bump/roughness.
+verify.mjs: broad Node geometry/manifest tests, no browser GPU tests. Some old log strings/descriptions are historical and not authoritative. Latest checks verify fixed tower equality, open hamper mechanics, rear storage and420mmapproach.
+
+TUB OPTIONS (BUTTONS, PRESERVED)
+Tub1: MoklebaBTHDEB67270 approximation47.25x27.55x25.98in, taperedrect,seatless,drain/slot overflow atoneend;longaxisZ, rearcorner50mmclearance.
+Tub2: Tub1 rotated90deg,retaincornerclearance.
+Tub3: SAME dimensions/orientation asTub1,shift7inright(+X). Former46x46square andearlier70x36discarded. UI Windowaligned;this7inshiftwasuserrequestedapprox,not exactmeasuredwindowcentering.
+Tub4: Tub1 diagonalACROSScorner,rotation7pi/4 (315deg). Prior45and225degwrongorientationexplicitlycorrected. Precise geometrybboxrepositioned50mmclearofbothwalls. Longaxisrunswalltowallratherthanpointingoutofcorner.
+
+VISUAL QA / TOOLS
+Native computer-use via mcp__cua_repl only for browser interaction. Browser access host unavailable last session; use native Chrome app. Last Chrome window id525748 (refresh inventory if needed). Current tab above revision49preview was visibly loaded and inspected. Current screenshot context may reset between sessions. Read relevant skill if needed. Don't use Playwright/CDP outside CUA.
+CUA activity needs standalone commentary ::browser-complete{title="Past-tense short title"} before non-CUA tool or final. Fresh AX state required after user input. Screenshots/AX can show state one call behind; scan load can take20-40sec. Don't fight active user navigation.
+Last view showed wider rear storage, bins/shoes/linens, gray mirror on right, shortened side run and fixed cabinet towers. Checks passed. No remaining required actions.
+
+
+
+
+

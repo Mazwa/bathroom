@@ -1,0 +1,1 @@
+Version 47: 20x66-inch full-length static gray mirror on fixed back-right corner wall, facing entrance. Slim metal edge. Positioned clear of right-side cabinetry, bottom 150mm above floor. No reflection rendering. Five PNGs carried-forward concept references, not renders of this geometry update.

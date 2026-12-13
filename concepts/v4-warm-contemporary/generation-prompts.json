@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "sourceVersion": "v3-warm-contemporary",
+  "jobs": [
+    {
+      "key": "02-shower",
+      "prompt": "Use case: precise-object-edit. Edit the supplied shower concept photo with three precise changes only. 1. Translate the complete rainfall showerhead and wall arm approximately ONE FOOT (30 cm) to the RIGHT along the same main tiled wall, keeping its existing elevation. It should now be near the handheld position, but separate and not colliding. Remove former mount seamlessly. 2. Translate the vertical column of THREE circular body sprays approximately ONE FOOT (30 cm) to the LEFT along the main tiled wall, maintaining their current heights and vertical spacing. Remove previous jet positions seamlessly. Leave control valve and raised handheld at their existing positions. 3. LOWER the TOP EDGE of the foreground-right frosted glass divider by approximately TWO FEET (61 cm), using the full-height sauna door as scale. The current glass top is near the door top; the revised top should be around the sauna door mid-height to upper-middle height. Lower/shorten the limestone supporting half-wall as needed to retain a clearly visible substantial frosted glass panel above a low tiled wall. This must be a noticeably LOW divider, not the current tall screen. Preserve its horizontal footprint beside covered spa. Keep sauna glass window and glass door clear and in exactly same locations; keep all three body jets; preserve wood ceiling, tile, door frame at left, tub edge, spa, camera angle, dimensions and lighting. Photorealistic, no text or people."
+    },
+    {
+      "key": "05-closet",
+      "prompt": "Use case: precise-object-edit. Edit this closet photo only in the REAR-RIGHT hanging bay, the farthest hanging-shirt section on the RIGHT SIDE WALL, immediately beside the back-wall mirror (to its right in the image). Replace the hanging shirts and rail in that rear-right bay with a fitted vertical bank of natural oak drawers with brushed nickel horizontal pulls, using the same existing bay width and depth. Several useful stacked drawers fill the former hanging region; preserve the open high-up storage cubby above it. This is NOT the back wall left of the mirror: keep the back-wall hanging jackets to the LEFT of the mirror unchanged. Keep the nearer right foreground hanging shirts and foreground drawer section unchanged. Keep the shortened upper-left closed cabinet door with left-side handle and open basket cubby above it exactly unchanged. Preserve all remaining shelving, clothes, ceiling hatch, mirror position, room proportions, materials, lighting and camera perspective. Update any visible reflection of the changed bay consistently if appropriate. Photorealistic, no people, no text."
+    }
+  ]
+}

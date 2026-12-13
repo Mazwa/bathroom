@@ -1,0 +1,11 @@
+CONCEPT 02 — requested revisions
+
+02-shower.png: removed the exterior window above the shower fittings and filled with matching tile; moved the rainfall head above the body sprays; raised the handheld approximately one foot; replaced the clear divider with a tiled half-wall topped with frosted glass. Moved the right-wall sauna window left toward the corner, made it clear, and added a clear glass sauna door at its former position. Sauna interior is illustrative because no interior sauna reference photo was supplied.
+04-vanity.png: changed the center column to exactly four drawers.
+05-closet.png: replaced the nearest upper-left open shelving above the drawers with a closed oak cabinet door.
+
+Style, materials and principal room layout continue Concept 01. Original photos and Concept 01 are preserved. Unchanged 01-tub.png and 03-toilet.png have been copied forward into this folder from Concept 01, so this version contains all five current images. The carried-forward tub view has a cropped shower edge that does not reflect these new revisions; use this version of the shower as the current reference.
+
+These images are visual concepts, not dimensioned construction drawings. The one-foot handheld adjustment is approximate in the rendering. Sauna opening dimensions, access, and door/partition clearances remain subject to measured design.
+
+Images created using the built-in image generation tool. Exact prompts are in generation-prompts.json.

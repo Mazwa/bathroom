@@ -1,0 +1,1 @@
+Version 45: Added center fixed showerhead matching side head mesh/material/nozzles, centered below rainfall with wall pipe 160mm below rainfall face. Straight forward/downward aim, clear of niche. Sixth animated water source included in existing toggle. Five PNGs carried-forward concept references, not renders of this geometry update.

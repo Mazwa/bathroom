@@ -1,0 +1,1 @@
+Version 50: Corrected hamper rotation from -0.45 to +0.45 radians about bottom hinge so front opens toward aisle. Verified world-space top edge moves +X (outward) and down. Five PNGs carried-forward concept references, not renders of this mechanism revision.

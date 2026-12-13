@@ -1,0 +1,1 @@
+Version 28: Three tub buttons: current, rotated 90 degrees, and 70 x 36 inches rotated. Tub 3 keeps current height and shell style. All retain 50mm rear-corner clearance. Selection saved in browser. Prior versions preserved. Five PNGs carried forward as concept references, not renders of this viewer change.

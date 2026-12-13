@@ -1,0 +1,6 @@
+V15 - Vessel sinks
+
+Two thin-rim white porcelain oval vessel bowls sit fully above the existing cream stone counter, with taller brushed-nickel faucets. Soft curves relate to the freestanding tub and keep the warm contemporary vanity light and refined. Preserve four center drawers and current cabinet, lighting and floor design.
+
+Only 04-vanity.png is revised. The latest tub, shower, toilet and closet photos are copied unchanged from v14, including its in-place divider and floor-transition corrections.
+Created with built-in image_gen. Exact prompt saved in generation-prompts.json. Concept image, not a dimensioned fixture specification.

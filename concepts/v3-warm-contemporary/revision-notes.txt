@@ -1,0 +1,7 @@
+CONCEPT 03
+
+Closet: shortened the nearest left cabinet door to restore open high-level storage above, matching the surrounding closet storage. Reversed the door handing to hinges on the right and pull on the left, viewed facing the door. Concealed hinges are specified; door is shown closed.
+
+Complete set of five current images: tub, shower, toilet and vanity copied unchanged from Concept 02; closet revised. Earlier versions preserved. The carried-forward tub view retains its older cropped shower details; refer to 02-shower.png for the current shower design.
+
+Created using the built-in image generation tool. Exact edit prompt saved in generation-prompts.json. These remain visual concepts rather than measured plans.

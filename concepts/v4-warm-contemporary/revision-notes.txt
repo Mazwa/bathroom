@@ -1,0 +1,8 @@
+CONCEPT 04
+
+Shower: rainfall head moved approximately one foot right; column of three body sprays moved approximately one foot left. Handheld and controls retained. Top of frosted divider lowered approximately two feet, with supporting tiled wall lowered as needed.
+Closet: rear-right side-wall hanging bay beside the mirror converted to oak drawers. Foreground hanging storage and upper storage retained. Shortened left cabinet with reversed handing retained.
+
+All five current images are included. Tub, toilet and vanity copied unchanged from Concept 03. Prior versions preserved. The carried-forward tub image has older cropped shower details; refer to 02-shower.png for current shower design.
+
+Measurements are requested design offsets represented approximately in these visual concepts, not verified construction dimensions. Built-in image generation tool used; exact prompts saved in generation-prompts.json.

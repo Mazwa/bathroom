@@ -1,0 +1,16 @@
+{
+  "name": "walkthrough",
+  "version": "1.0.0",
+  "description": "Local first person bathroom scan and remodel workspace",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check app.js && node --check materials.js && node --check lighting.js && node --check remodel.js && node --check fixtures.js && node --check soaking-tub.js && node --check water.js && node --check toilet-cabinet.js && node --check towels.js && node --check sauna.js && node --check toilet.js && node --check vanity.js && node --check cabinet-materials.js && node --check server.cjs && node verify.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

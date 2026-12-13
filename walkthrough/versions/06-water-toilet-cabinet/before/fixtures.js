@@ -1,0 +1,61 @@
+import * as THREE from 'three';
+
+export function getFixtureLayout(metersPerUnit=1){
+  return {
+    // Previous visible head centers, shifted to the viewer's left on the shower wall.
+    showerX:[.88-.4572/metersPerUnit,1.87-.1524/metersPerUnit],
+    halfWall:{left:.78-.6096/metersPerUnit,right:1.966,front:-1.425,back:-1.555,bottom:-.812,top:.66},
+    wetFloor:{minX:-2.07,maxX:2.03,minZ:-3.09,maxZ:-1.46}
+  };
+}
+
+export function getSpaLayout(metersPerUnit=1){
+  const base=getFixtureLayout(metersPerUnit),floor=-.812,s=1/metersPerUnit;
+  const centerX=(base.showerX[0]+base.showerX[1])/2;
+  const width=.9652*s,length=1.4478*s,gap=.05*s;
+  return {floor,centerX,rainfall:{x:centerX,y:floor+2.1336*s,z:-2.47,radius:.1524*s},
+    sprays:[.6096,.9144].map(height=>({x:centerX,y:floor+height*s,z:base.halfWall.back-.021*s,height})),
+    tub:{width,length,height:.762*s,x:-1.95+gap+width/2,z:-2.955+gap+length/2,floor},
+    ceiling:{minX:-2.15,maxX:-.20,minZ:-3.10,maxZ:-1.35,y:1.59}};
+}
+
+export function createSpaFixtures(metersPerUnit=1){
+  const group=new THREE.Group();group.name='Center rainfall head and opposing body sprays';const layout=getSpaLayout(metersPerUnit),s=1/metersPerUnit;
+  const chrome=new THREE.MeshStandardMaterial({color:'#d1d6d8',metalness:.95,roughness:.2,envMapIntensity:1.2});
+  const dark=new THREE.MeshStandardMaterial({color:'#596365',metalness:.4,roughness:.42});
+  function cylinder(name,a,b,r,mat=chrome){a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,a.distanceTo(b),64),mat);mesh.position.copy(a).lerp(b,.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.sub(a).normalize());mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh;}
+  const r=layout.rainfall;
+  cylinder('Rainfall wall flange',[r.x,r.y+.075*s,-2.962],[r.x,r.y+.075*s,-2.94],.03*s);
+  cylinder('Rainfall horizontal wall arm',[r.x,r.y+.075*s,-2.94],[r.x,r.y+.075*s,r.z],.012*s);
+  cylinder('Rainfall drop connection',[r.x,r.y+.075*s,r.z],[r.x,r.y+.012*s,r.z],.012*s);
+  cylinder('Center rainfall showerhead',[r.x,r.y+.009*s,r.z],[r.x,r.y-.009*s,r.z],r.radius);
+  cylinder('Rainfall spray plate',[r.x,r.y-.009*s,r.z],[r.x,r.y-.012*s,r.z],r.radius-.006*s,dark);
+  for(let ix=-6;ix<=6;ix++)for(let iz=-6;iz<=6;iz++){const dx=ix*.022*s,dz=iz*.022*s;if(dx*dx+dz*dz>(r.radius-.015*s)**2)continue;cylinder('Rainfall nozzle',[r.x+dx,r.y-.013*s,r.z+dz],[r.x+dx,r.y-.015*s,r.z+dz],.0017*s);}
+  for(const p of layout.sprays){
+    const name=`Body spray ${Math.round(p.height/.0254)} inches above floor`;
+    cylinder(name+' flange',[p.x,p.y,p.z+.020*s],[p.x,p.y,p.z+.006*s],.043*s);
+    const body=cylinder(name,[p.x,p.y,p.z+.006*s],[p.x,p.y,p.z-.016*s],.035*s);body.userData.heightAboveFloorMeters=p.height;body.userData.center=[p.x,p.y,p.z];
+    cylinder(name+' face',[p.x,p.y,p.z-.016*s],[p.x,p.y,p.z-.019*s],.029*s,dark);
+    for(let a=0;a<8;a++){const theta=a*Math.PI/4;cylinder('Body spray nozzle',[p.x+Math.cos(theta)*.017*s,p.y+Math.sin(theta)*.017*s,p.z-.019*s],[p.x+Math.cos(theta)*.017*s,p.y+Math.sin(theta)*.017*s,p.z-.021*s],.0015*s);}
+  }
+  return group;
+}
+
+export function createFixedShowerheads(metersPerUnit=1){
+  const group=new THREE.Group();group.name='Fixed showerheads / no slide bars or hoses';
+  const chrome=new THREE.MeshStandardMaterial({color:'#d1d6d8',metalness:.95,roughness:.22,envMapIntensity:1.2});
+  const face=new THREE.MeshStandardMaterial({color:'#566267',metalness:.4,roughness:.42});
+  function rod(name,a,b,r,mat=chrome){a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,a.distanceTo(b),32),mat);mesh.position.copy(a).lerp(b,.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.sub(a).normalize());mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh;}
+  for(const [index,x] of getFixtureLayout(metersPerUnit).showerX.entries()){
+    const side=index===0?'Left':'Right';
+    rod(`${side} wall flange`,[x,1.02,-2.962],[x,1.02,-2.940],.028);
+    rod(`${side} short wall arm`,[x,1.02,-2.94],[x,1.02,-2.80],.011);
+    rod(`${side} angled connector`,[x,1.02,-2.80],[x,.925,-2.77],.011);
+    rod(`${side} fixed showerhead`,[x,.925,-2.78],[x,.9,-2.735],.052);
+    rod(`${side} spray face`,[x,.9,-2.734],[x,.897,-2.729],.045,face);
+    // Small recessed spray nozzles give the fixed head a readable face up close.
+    const center=new THREE.Vector3(x,.8955,-2.726),axis=new THREE.Vector3(0,-.486,.874),basisY=new THREE.Vector3(0,.874,.486);
+    for(let ring=0;ring<3;ring++){const count=ring===0?1:ring*8;for(let j=0;j<count;j++){const angle=j/count*Math.PI*2,r=ring*.014,point=center.clone().add(new THREE.Vector3(Math.cos(angle)*r,0,0)).addScaledVector(basisY,Math.sin(angle)*r);const jet=new THREE.Mesh(new THREE.CylinderGeometry(.0015,.0015,.002,6),chrome);jet.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis);jet.position.copy(point);jet.name='Spray nozzle';group.add(jet);}}
+  }
+  return group;
+}

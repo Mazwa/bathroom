@@ -1,0 +1,5 @@
+V14 - Closet floor carried into dry foreground
+
+Match the current closet warm greige stone-look floor in the dry circulation area nearest the camera in both bathing-room views. Keep light blue flooring under and around the tub and in the shower wet zone. Use the original tan-to-dark flooring boundary in IMG_4971.JPEG and IMG_4972.JPEG as the transition reference, with a flush material joint.
+Preserve v13 wall tile coverage, horizontal blue onyx and all remodeled fittings. Other three room photos carried forward unchanged from v13.
+Generated with built-in image_gen. Exact prompts saved in generation-prompts.json. Renderings show design intent rather than measured installation boundaries.

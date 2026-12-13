@@ -1,0 +1,1 @@
+Version 44: Shower-facing sauna tile raised to scanned ceiling slope, from y1.545 at z-3.08 to y2.03 at z-1.48, filling former plaster triangle above sauna door. Original upper wall fragments masked only in remodel. Pool-facing wall retained. Five PNGs carried-forward concept references, not renders of this geometry update.

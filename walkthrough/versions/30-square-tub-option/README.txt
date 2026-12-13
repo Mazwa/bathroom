@@ -1,0 +1,1 @@
+Version 30: Tub 3 is now 46 x 46 inches square, with a square basin and tapered base. Height, style and corner clearance retained. Tub 1 and Tub 2 unchanged. Five PNGs are carried-forward concept references, not renders of this geometry revision.

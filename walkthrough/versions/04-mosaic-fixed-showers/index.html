@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bathroom • Walkthrough</title>
+<link rel="stylesheet" href="/walkthrough/style.css">
+<script type="importmap">{"imports":{"three":"/walkthrough/node_modules/three/build/three.module.js","three/addons/":"/walkthrough/node_modules/three/examples/jsm/"}}</script></head>
+<body><div id="viewport"></div><div id="labels"></div><div id="crosshair">+</div>
+<header><div><span class="eyebrow">YOUR SPACE / IN 3D</span><h1>Bathroom studio</h1></div><div class="status" id="version">Original scan</div></header>
+<aside id="panel"><div class="row"><h2>Explore your bathroom</h2><button id="collapse" aria-label="Collapse controls">−</button></div><div id="panelBody">
+<p class="muted">A living workspace for your remodel.</p>
+<button id="walk" class="primary" disabled>Loading scan…</button>
+<div class="keys"><b>W A S D</b> move · <b>Mouse</b> look<br><b>Shift</b> faster · <b>Esc</b> release mouse<br><b>Q / E</b> down / up in fly mode</div>
+<div class="row"><button id="compare">Compare <kbd>B</kbd></button><button id="home">Reset view <kbd>R</kbd></button></div>
+<button id="doorView" style="width:100%;margin-top:8px">Review bathroom changes</button>
+<label class="check"><input type="checkbox" id="fly"> Fly mode / pass through walls</label>
+<label class="check"><input type="checkbox" id="overlay"> Measurement overlay <kbd>M</kbd></label>
+<details open><summary>Lighting</summary>
+<label>Daylight<input id="daylight" type="range" min="0.15" max="1.8" step="0.05" value="1"></label>
+<label>Brightness<input id="brightness" type="range" min="0.65" max="1.5" step="0.05" value="1"></label>
+<label class="check"><input id="shadows" type="checkbox" checked> Soft shadows</label>
+<button id="resetLighting">Reset lighting</button>
+</details>
+<details><summary>Measurements</summary><p class="muted small">Click points on the scan with the mouse released. Saved in this browser; export a copy to keep or share.</p>
+<label>Feature name<input id="feature" value="Wall height" maxlength="60"></label>
+<div class="row"><button id="height">Mark height</button><button id="distance">Measure 2 points</button></div>
+<p id="instruction" role="status">Height: click a floor point, then the feature above it.</p>
+<div id="measureList"></div><button id="clearPending" hidden>Cancel measurement</button>
+</details>
+<details><summary>Scale & navigation</summary><p class="small muted">OBJ files do not declare units. Dimensions are estimates until calibrated using a known distance.</p>
+<label>Meters per scan unit<input id="scale" type="number" value="1" min="0.00001" step="0.001"></label>
+<label>Eye height (meters)<input id="eye" type="number" value="1.65" min="0.5" max="2.5" step="0.05"></label>
+<button id="floor">Set floor from scan</button><p class="small muted">Click a clear floor point to set the walking level.</p>
+<label>Known distance (meters)<input id="known" type="number" value="1" min="0.001" step="0.01"></label><button id="calibrate">Calibrate with 2 points</button>
+<button id="saveView">Save starting view</button>
+</details>
+<div class="row"><button id="export">Export setup</button><label class="fileButton">Import setup<input type="file" id="import" accept=".json" hidden></label></div>
+<p class="small muted" id="designNote">Original and remodel currently match. Ready for your first change.</p>
+</div></aside><footer><span id="loading">Loading textured scan…</span><span id="position"></span></footer>
+<script type="module" src="/walkthrough/app.js"></script></body></html>

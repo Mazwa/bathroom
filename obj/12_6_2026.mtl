@@ -1,0 +1,15 @@
+newmtl Material_1
+Kd 1.00 1.00 1.00
+map_Kd textures/1b26de70591c0e849761c89a897b4be6.jpg
+Pm 1.00
+Pr 1.00
+newmtl Material_2
+Kd 1.00 1.00 1.00
+map_Kd textures/dfe167268d3c83a0c757642bac7f5195.jpg
+Pm 1.00
+Pr 1.00
+newmtl Material_3
+Kd 1.00 1.00 1.00
+map_Kd textures/047d0fecf875916be8c06eb246fcb140.jpg
+Pm 1.00
+Pr 1.00

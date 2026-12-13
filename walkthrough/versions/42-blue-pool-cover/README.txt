@@ -1,0 +1,1 @@
+Version 42: Pool cover top recolored to towel blue via triangle mask and shader tint, retaining scanned folds and baked shading. Applied only to remodel clone. Five PNGs carried-forward concept references, not renders of this material update.

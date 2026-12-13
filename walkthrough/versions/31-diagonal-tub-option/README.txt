@@ -1,0 +1,1 @@
+Version 31: Added Tub 4, the original Tub 1 size/style rotated 45 degrees with 50mm clearance to both corner walls. Other tub options unchanged. Five PNGs carried-forward concept references, not renders of this geometry update.

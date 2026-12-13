@@ -1,0 +1,1 @@
+Version 43: Undid pool-cover recoloring by restoring app.js and design.json from immediately before version 42. Original pool-cover appearance restored, all other remodeling retained. Unused pool-cover.js retained as history. Five concept reference PNGs carried forward.

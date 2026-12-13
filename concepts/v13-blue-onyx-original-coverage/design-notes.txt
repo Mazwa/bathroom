@@ -1,0 +1,8 @@
+V13 - Blue onyx, original wall tile coverage
+
+Corrects excessive tile coverage in v12 using original photos IMG_4971.JPEG and IMG_4972.JPEG as the wall coverage references.
+Restore warm white painted plaster on the foreground entry wall, upper area behind the entry door, and upper sauna wall above the original tile termination. Retain horizontal blue onyx within the original tiled wall footprint, with intended 48 x 24 inch landscape tiles.
+Preserve the latest remodeled fixtures, freestanding tub, low frosted divider, sauna openings and coordinated pale blue-gray floor.
+
+01-tub and 02-shower were edited using built-in image_gen; exact prompts are in generation-prompts.json. Other three room images are carried forward unchanged from v12. Previous versions and original photographs are preserved.
+Concept renderings illustrate coverage and material intent; they are not measured tile installation drawings.

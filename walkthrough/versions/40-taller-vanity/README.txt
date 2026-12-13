@@ -1,0 +1,1 @@
+Version 40: Vanity counter raised from y=.052 to .102m (about 2 inches), approximately 36 inches above floor, matching strongest original counter scan vertex band at y=.10m. Cabinet fronts/sides extended upward, plinth remains at floor. Basins/faucets/splashes follow counter height. Five PNGs carried-forward concept references, not renders of this geometry update.

@@ -1,0 +1,2 @@
+Revision 56 adds Tub 5 - Oval: elliptical hollow soaking tub concept, 47.25 x 27.55 x 25.98 inches, same placement and long-axis direction as Tub 1. Original four options preserved. Generic concept, not a selected retail product. Full npm check passed, including ellipse, equal dimensions/orientation/placement and exclusive selection. Five PNGs are carried-forward concept references, not renders of this revision.
+Visually verified in Chrome with Tub 5 selected.

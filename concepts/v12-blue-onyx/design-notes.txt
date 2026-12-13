@@ -1,0 +1,10 @@
+V12 - Blue onyx
+
+User reference: ../../onyx_blue.png
+Bathing-room walls use the sample's blue, cream and subtle gold onyx appearance, with its dominant grain rotated horizontally. Intended wall tile size: 48 inches wide x 24 inches high, laid landscape with restrained grout joints. Continue the material across the sauna wall and low divider.
+
+Keep the room bright with existing daylight, white tub and warm timber. Retain a quiet pale blue-gray floor and related small shower mosaic so the floor complements rather than competes with the expressive wall grain.
+
+01-tub and 02-shower are edited from v11-ocean-blue using the built-in image_gen tool. Exact prompts are in generation-prompts.json. 03-toilet, 04-vanity and 05-closet are carried forward unchanged from v11. Earlier versions are preserved.
+
+These are visual concepts: grain placement and tile dimensions communicate design intent, not a measured installation layout or an exact manufacturer pattern map.

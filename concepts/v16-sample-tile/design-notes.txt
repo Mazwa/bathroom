@@ -1,0 +1,5 @@
+V16 - Warm sample tile
+
+Material reference is the single loose beige tile leaning against the bottom of the wall in sample_tile.jpeg, not the old dark slate surrounding it. Apply its warm sand/cream palette and flowing stone bands to the existing tub/shower wall tile footprint, including sauna wall and divider tiled faces. Corrected tile size is 12 x 24 inches (1 x 2 feet); wall tiles and grain run horizontally.
+Use the same material throughout ALL floors, including under the tub and in the shower. No light-blue floor remains in this revision. Keep vessel sinks and all current fixtures/layouts unchanged.
+All five images revised IN PLACE using built-in image_gen. Current revision prompts are in revision-12x24-prompts.json; generation-prompts.json records the earlier pass. Earlier version folders preserved. Sample photographed under room lighting: these images approximate its appearance and are not product color proofs or measured tile layouts.

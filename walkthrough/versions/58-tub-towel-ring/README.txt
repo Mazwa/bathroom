@@ -1,0 +1,1 @@
+Revision 58 adds a small six-inch chrome hand towel ring to the left of the tub faucet when facing the wall (-X), centered 430mm toward +Z from the spout. Matching chrome mount and short standoff, clear of mixer. Full npm check passed. All five PNGs are carried-forward concept references, not current 3D renders.

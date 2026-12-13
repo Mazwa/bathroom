@@ -1,0 +1,1 @@
+Version 35: Half-wall top y=.622 matched original scan glass-block top (sample maxima .6186-.6219 across three wall sections), down .038m / 1.5 inches. Added ivory draped robe with sleeves, collar, tied belt and brushed metal hook on shower-facing former towel wall beside toilet entrance. Five PNGs carried-forward concept references, not renders of this geometry update.

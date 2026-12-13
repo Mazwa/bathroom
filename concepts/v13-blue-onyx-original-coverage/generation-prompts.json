@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "source": "v12-blue-onyx",
+  "jobs": [
+    {
+      "name": "01-tub",
+      "ref": "IMG_4971.JPEG",
+      "prompt": "Use case: precise-object-edit. Image 1 is the current remodel EDIT TARGET; image 2 is the ORIGINAL HOUSE reference solely for determining which wall surfaces had tile versus painted plaster. Correct excessive wall tile coverage in image 1 to match original tile boundaries in image 2. Keep the remodel, not the old fixtures. Retain existing blue onyx with horizontal flowing grain and large 48 inch wide x 24 inch high landscape tiles only where the original had tiled walls. Restore originally painted wall areas to subtly textured warm white plaster. Preserve exact view, daylight, wood ceiling and trim, pale blue-gray floors, white freestanding tub, nickel fixtures, moved rainfall and body jets, raised handheld, low half wall with short frosted glass, sauna clear window and clear door. Do NOT restore old shower window, glass blocks, old tub, dark tile, towel bars hanging from ceiling or old fittings. No other redesign, no text. Specifically remove ALL onyx from the foreground left entry wall with the towel rail, restoring warm white paint from floor to ceiling like image 2. Restore warm white plaster to upper wall above/behind the open wood entry door where image 2 has white plaster. Retain onyx around both tall tub windows and shower wet wall within the original dark tile footprint. Keep foreground towel rail and door unchanged. Do not add a continuous white stripe across originally tiled wet walls."
+    },
+    {
+      "name": "02-shower",
+      "ref": "IMG_4972.JPEG",
+      "prompt": "Use case: precise-object-edit. Image 1 is the current remodel EDIT TARGET; image 2 is the ORIGINAL HOUSE reference solely for determining which wall surfaces had tile versus painted plaster. Correct excessive wall tile coverage in image 1 to match original tile boundaries in image 2. Keep the remodel, not the old fixtures. Retain existing blue onyx with horizontal flowing grain and large 48 inch wide x 24 inch high landscape tiles only where the original had tiled walls. Restore originally painted wall areas to subtly textured warm white plaster. Preserve exact view, daylight, wood ceiling and trim, pale blue-gray floors, white freestanding tub, nickel fixtures, moved rainfall and body jets, raised handheld, low half wall with short frosted glass, sauna clear window and clear door. Do NOT restore old shower window, glass blocks, old tub, dark tile, towel bars hanging from ceiling or old fittings. No other redesign, no text. Specifically restore the original UNTILED warm white upper portion of the right-hand SAUNA wall: in image 2 a plaster wedge is above the tile, starting near the back ceiling corner and widening toward the upper right edge. Reproduce that original level tile termination in room perspective, leaving a substantial warm white plaster area above the sauna door/window and toward the right edge; do not tile that wedge to the ceiling. Main shower fixture wall remains tiled as originally. Keep current sauna door and window positions and modern low frosted divider. Keep grain horizontal and everything else unchanged."
+    }
+  ]
+}

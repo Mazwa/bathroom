@@ -1,0 +1,1 @@
+Version 34: Tub 3 replaced with Tub 1 dimensions/orientation, shifted 7 inches right toward end-window center as requested. Other options preserved. Five PNGs carried-forward concept references, not renders of this geometry revision.

@@ -1,0 +1,349 @@
+{
+  "name": "Bathroom 31 / diagonal fourth tub option",
+  "description": "Warm LED floor wash under both closet runs and undershelf lighting in hanging/display bays. Closet overhead and local ambient fill reduced to emphasize LED illumination. LED toggle/dimmer available. B shows original. Three tub options: current, rotated 90 degrees, or 46 x 46-inch square. Vanity and toilet-room counters use warm ivory with fine beige-gold veining matched to the v14 vanity concept. Tub 4 is Tub 1 rotated 45 degrees, retaining corner-wall clearance.",
+  "openBathroom": true,
+  "scanMasks": [
+    {
+      "name": "Door and hinge jamb",
+      "min": [
+        -2.08,
+        -0.813,
+        -1.56
+      ],
+      "max": [
+        -1.025,
+        1.255,
+        -1.2
+      ]
+    },
+    {
+      "name": "Toilet shelves, projecting clutter and damaged alcove replaced",
+      "min": [
+        -2.1,
+        -0.85,
+        1.0
+      ],
+      "max": [
+        -1.255,
+        1.65,
+        1.86
+      ]
+    },
+    {
+      "name": "Towels and hanging wall remnants",
+      "min": [
+        -0.72,
+        -0.55,
+        -3.06
+      ],
+      "max": [
+        0.55,
+        1.59,
+        -2.48
+      ]
+    },
+    {
+      "name": "Old tub back-corner scan artifacts",
+      "min": [
+        -2.28,
+        -0.9,
+        -3.4
+      ],
+      "max": [
+        -0.25,
+        1.59,
+        -2.95
+      ]
+    },
+    {
+      "name": "Old tub side-wall and window-frame scan remnants",
+      "min": [
+        -2.08,
+        -0.9,
+        -3.15
+      ],
+      "max": [
+        -1.94,
+        1.59,
+        -1.48
+      ]
+    },
+    {
+      "name": "Tub entrance corner fragments",
+      "min": [
+        -2.08,
+        -0.9,
+        -1.59
+      ],
+      "max": [
+        -1.95,
+        1.24,
+        -1.3
+      ]
+    },
+    {
+      "name": "Old tub ceiling and suspended bars",
+      "min": [
+        -2.08,
+        1.24,
+        -3.16
+      ],
+      "max": [
+        -0.2,
+        2.6,
+        -1.34
+      ]
+    },
+    {
+      "name": "Repair back window glazing gaps",
+      "min": [
+        -1.62,
+        -0.22,
+        -3.4
+      ],
+      "max": [
+        -0.91,
+        1.3,
+        -3.01
+      ]
+    },
+    {
+      "name": "Repair side window glazing gaps",
+      "min": [
+        -2.4,
+        -0.22,
+        -2.83
+      ],
+      "max": [
+        -2.0,
+        1.3,
+        -2.46
+      ]
+    },
+    {
+      "name": "Tub, half wall and platform interior",
+      "min": [
+        -1.99,
+        -0.9,
+        -3.0
+      ],
+      "max": [
+        -0.2,
+        1.3,
+        -1.435
+      ]
+    },
+    {
+      "name": "Platform under left window",
+      "min": [
+        -2.08,
+        -0.9,
+        -3.0
+      ],
+      "max": [
+        -1.99,
+        -0.285,
+        -1.435
+      ]
+    },
+    {
+      "name": "Window above showerheads",
+      "min": [
+        0.64,
+        0.99,
+        -3.4
+      ],
+      "max": [
+        1.94,
+        1.42,
+        -2.95
+      ]
+    },
+    {
+      "name": "Glass-block half wall",
+      "min": [
+        0.68,
+        -0.12,
+        -1.67
+      ],
+      "max": [
+        2.08,
+        0.88,
+        -1.24
+      ]
+    },
+    {
+      "name": "Fragmented shower fittings replaced in same positions",
+      "min": [
+        0.57,
+        -0.52,
+        -3.12
+      ],
+      "max": [
+        1.99,
+        1.0,
+        -2.77
+      ]
+    },
+    {
+      "name": "Old bathing floor",
+      "min": [
+        -2.26,
+        -0.94,
+        -3.1
+      ],
+      "max": [
+        2.04,
+        -0.68,
+        -1.44
+      ]
+    },
+    {
+      "name": "Old entry floor / new tile ends at former towel wall",
+      "min": [
+        -2.1,
+        -0.94,
+        -1.46
+      ],
+      "max": [
+        0.78,
+        -0.72,
+        -0.3375
+      ]
+    },
+    {
+      "name": "Old vanity floor",
+      "min": [
+        -4.09,
+        -0.94,
+        -2.14
+      ],
+      "max": [
+        -2.08,
+        -0.72,
+        1.71
+      ]
+    },
+    {
+      "name": "Old closet floor",
+      "min": [
+        -6.03,
+        -0.94,
+        -1.62
+      ],
+      "max": [
+        -4.08,
+        -0.72,
+        -0.17
+      ]
+    },
+    {
+      "name": "Remaining fragment across new tub front",
+      "min": [
+        -1.99,
+        -0.9,
+        -1.46
+      ],
+      "max": [
+        -0.7,
+        0.4,
+        -1.25
+      ]
+    },
+    {
+      "name": "Towels beside toilet entrance",
+      "min": [
+        -1.04,
+        -0.81,
+        -0.85
+      ],
+      "max": [
+        -0.19,
+        1.23,
+        -0.25
+      ]
+    },
+    {
+      "name": "Old toilet floor / new tile retained behind entrance",
+      "min": [
+        -2.1,
+        -0.94,
+        -0.3375
+      ],
+      "max": [
+        -0.39,
+        -0.72,
+        1.73
+      ]
+    },
+    {
+      "name": "Original vanity and mirror replaced from reference",
+      "min": [
+        -4.15,
+        -0.81,
+        -2.3
+      ],
+      "max": [
+        -2.08,
+        1.15,
+        -1.42
+      ]
+    },
+    {
+      "name": "Toilet, trash can and damaged toilet-room scan surfaces",
+      "min": [
+        -2.1,
+        -0.815,
+        -0.38
+      ],
+      "max": [
+        -0.2,
+        1.65,
+        1.86
+      ]
+    },
+    {
+      "name": "Old dark sauna door and interior replaced",
+      "min": [
+        1.88,
+        -0.83,
+        -3.15
+      ],
+      "max": [
+        3.85,
+        1.6,
+        -1.5
+      ]
+    },
+    {
+      "name": "Actual clothes-filled closet beside toilet / original shelving and clothing removed",
+      "min": [
+        -4.18,
+        -0.95,
+        -0.4
+      ],
+      "max": [
+        -2.075,
+        1.95,
+        1.94
+      ],
+      "preserve": [
+        {
+          "name": "Actual fixed back-right wall viewed from vanity entrance",
+          "min": [
+            -4.18,
+            -0.95,
+            1.62
+          ],
+          "max": [
+            -3.1,
+            1.95,
+            1.96
+          ]
+        }
+      ]
+    }
+  ],
+  "objects": [],
+  "measurements": []
+}

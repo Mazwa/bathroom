@@ -1,0 +1,7 @@
+CONCEPT 05
+
+Tub view updated to show the lowered tiled half-wall topped by short frosted glass, matching the current shower design. Removed the high shower window, preserving both tall tub windows. Visible shower fixtures updated using the Concept 04 shower as reference; body sprays are left of the control and handheld.
+Closet reverted exactly to Concept 03: rear-right hanging shirts restored. Shortened left cabinet door, open high storage and reversed door handing retained.
+Shower, toilet and vanity carried forward unchanged from Concept 04. All five current images included. Earlier versions preserved.
+
+Built-in image generation used for tub view; prompts saved in generation-prompts.json. Renderings are visual concepts with approximate cross-view geometry, not measured construction drawings.

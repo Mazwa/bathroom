@@ -1,0 +1,46 @@
+import * as THREE from 'three';
+import {createStoneMaterial,createMosaicMaterial} from './materials.js';
+import {addWindowDetails} from './lighting.js';
+import {getFixtureLayout,createFixedShowerheads,createSpaFixtures,getEntryFloorOutline} from './fixtures.js';
+import {createSoakingTub,createCleanTubCeiling} from './soaking-tub.js';
+import {createToiletCabinet} from './toilet-cabinet.js';
+import {createShowerWater} from './water.js';
+export async function buildOpenBathroom(metersPerUnit=1){
+  const material=await createStoneMaterial(metersPerUnit);
+  const mosaic=await createMosaicMaterial(metersPerUnit,material),layout=getFixtureLayout(metersPerUnit);
+  const group=new THREE.Group();group.name='Open bathroom / 12 x 24 one-third offset';
+  function surface(name,outline,holes,axis,level,surfaceMaterial=material){
+    const shape=new THREE.Shape(outline.map(p=>new THREE.Vector2(...p)));
+    for(const rect of holes){const path=new THREE.Path();path.moveTo(rect[0],rect[1]);path.lineTo(rect[0],rect[3]);path.lineTo(rect[2],rect[3]);path.lineTo(rect[2],rect[1]);path.closePath();shape.holes.push(path);}
+    const geo=new THREE.ShapeGeometry(shape),p=geo.attributes.position;
+    for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);if(axis==='floor')p.setXYZ(i,u,level,v);else if(axis==='x')p.setXYZ(i,level,v,u);else p.setXYZ(i,u,v,level);}
+    geo.computeVertexNormals();
+    const normal=geo.attributes.normal,desired=axis==='floor'?new THREE.Vector3(0,1,0):axis==='z'?new THREE.Vector3(0,0,1):new THREE.Vector3(level<0?1:-1,0,0);
+    if(new THREE.Vector3().fromBufferAttribute(normal,0).dot(desired)<0){const idx=geo.index.array;for(let i=0;i<idx.length;i+=3){const tmp=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=tmp;}geo.computeVertexNormals();}
+    const mesh=new THREE.Mesh(geo,surfaceMaterial);mesh.name=name;mesh.receiveShadow=true;mesh.castShadow=axis!=='floor';group.add(mesh);
+  }
+  const rect=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
+  const wet=layout.wetFloor;
+  surface('Two-inch mosaic floor / original dark-brown wet area only',rect(wet.minX,wet.minZ,wet.maxX,wet.maxZ),[],'floor',-.812,mosaic);
+  surface('Entry and toilet floor / transition aligned to former towel wall',getEntryFloorOutline(),[],'floor',-.812);
+  surface('Vanity floor',rect(-4.08,-2.13,-2.08,1.7),[],'floor',-.812);
+  surface('Closet floor',rect(-6.02,-1.61,-4.08,-.18),[],'floor',-.812);
+  surface('Back wall / shower window filled',rect(-2.07,-.83,2.025,1.565),[[-1.655,-.275,-.87,1.345]],'z',-2.955);
+  surface('Tub side wall / tall window retained',rect(-3.07,-.83,-1.48,1.59),[[-2.87,-.275,-2.425,1.345]],'x',-1.95);
+  surface('Shower side wall / original plaster boundary',[[-3.08,-.83],[-1.48,-.83],[-1.48,1.255],[-2.27,1.565],[-3.08,1.565]],[[-2.2,-.69,-1.61,1.105]],'x',1.966);
+  surface('Existing pool surround / tiled aisle face',rect(-1.45,-.83,3.0,-.115),[],'x',.755);
+  const wall=layout.halfWall;
+  surface('Solid half wall / shower face',rect(wall.left,wall.bottom,wall.right,wall.top),[],'z',wall.back);
+  surface('Solid half wall / pool face',rect(wall.left,wall.bottom,wall.right,wall.top),[],'z',wall.front);
+  surface('Solid half wall / extended end',rect(wall.back,wall.bottom,wall.front,wall.top),[],'x',wall.left);
+  surface('Solid half wall / tiled cap',rect(wall.left,wall.back,wall.right,wall.front),[],'floor',wall.top);
+  group.add(createFixedShowerheads(metersPerUnit));
+  group.add(createSpaFixtures(metersPerUnit),createSoakingTub(metersPerUnit),createCleanTubCeiling());
+  group.add(createToiletCabinet());
+  const entryWall=new THREE.Mesh(new THREE.BoxGeometry(.65,2.042,.045),new THREE.MeshStandardMaterial({color:'#e9e5da',roughness:.92}));
+  entryWall.name='Clean painted wall beside toilet entrance / towels removed';entryWall.position.set(-.715,.209,-.315);group.add(entryWall);
+  group.traverse(o=>{if(o.isMesh){o.receiveShadow=true;if(!o.name.includes('floor'))o.castShadow=true;}});
+  await addWindowDetails(group);
+  group.add(createShowerWater(metersPerUnit));
+  return group;
+}

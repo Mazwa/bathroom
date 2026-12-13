@@ -1,0 +1,1 @@
+Revision 52: Configuration 3 shelves use one extruded L outline at each level, removing the rounded butt-joint crease. Return shelf front aligned to adjoining A cubby shelf at x=-2.4806 (25mm shallower than revision 51). Configurations 1 and 2 unchanged. Full check passed; Chrome preview inspected. All five PNGs carried forward as concept references, not current 3D renders.

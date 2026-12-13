@@ -1,0 +1,1 @@
+Version 29: Shared vanity/toilet quartz changed to light warm ivory with fine beige-gold veining, referencing concepts/v14-closet-floor-transition/04-vanity.png. Matching backsplashes use the same material. Prior versions preserved. All five PNGs are carried-forward concept references, not renders of this 3D material change.
