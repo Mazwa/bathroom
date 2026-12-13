@@ -356,3 +356,11 @@ applyHardwareFinish(extendedFinishGroup,'bronze');for(const m of extendedMateria
 for(const group of extendedFinishGroup.children){let count=0;group.traverse(o=>{if(o.material?.userData.bathHardware)count++;});assert(count>20,'Vanity and each closet configuration include hardware');}
 applyHardwareFinish(extendedFinishGroup,'chrome');for(const [m,c,r,metal]of savedExtended){assert.equal(m.color.getHex(),c);assert.equal(m.roughness,r);assert.equal(m.metalness,metal);}
 console.log('PASS: vanity and all three closet configurations follow bronze choice and restore original finish.');
+
+const {createOpeningSettings}=await import('./default-settings.js');
+for(const saved of [{},{closetConfiguration:1,tubOption:5,hardwareFinish:'chrome',renderQuality:'low',eye:1.72}]){
+ const opening=createOpeningSettings(saved);assert.equal(opening.closetConfiguration,3);assert.equal(opening.tubOption,1);assert.equal(opening.hardwareFinish,'bronze');
+ if(saved.renderQuality){assert.equal(opening.renderQuality,'low');assert.equal(opening.eye,1.72);}
+ opening.tubOption=5;assert.equal(createOpeningSettings(opening).tubOption,1,'Reopening restores shared design');
+}
+console.log('PASS: every opening uses closet 3, tub 1 and bronze while preserving navigation/quality preferences.');

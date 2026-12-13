@@ -9,3 +9,6 @@ Current design preferences: bright, cheerful morning colors rather than dark tea
 
 ## Resuming this project
 Read `SESSION_HANDOFF.txt` in the project root before continuing. It records the current live design, closet configurations, orientation constraints, viewer startup, and latest completed revision.
+
+## GitHub publishing
+After every requested project change, run appropriate checks, commit and push the completed change to https://github.com/Mazwa/bathroom (main), and verify the GitHub Pages deployment. This is standing user authorization; no repeated confirmation is needed. Shared viewer: https://mazwa.github.io/bathroom/. Opening design defaults: Closet Configuration 3, Tub 1, Burnished bronze.

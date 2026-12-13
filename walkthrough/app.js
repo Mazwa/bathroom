@@ -1,3 +1,4 @@
+import {createOpeningSettings} from './default-settings.js';
 import {applyHardwareFinish} from './hardware-finish.js';
 import * as THREE from 'three';
 import {qualityProfile,renderScale,applySceneQuality} from './performance.js';
@@ -12,8 +13,8 @@ import {updateTileScale} from './materials.js';
 
 const $=id=>document.getElementById(id);
 const storageKey='bathroom-studio-setup-v1';
-let settings={scale:1,floor:-0.83,eye:1.65,measurements:[],start:null};
-try{Object.assign(settings,JSON.parse(localStorage.getItem(storageKey)||'{}'));}catch{}
+let settings=createOpeningSettings();
+try{settings=createOpeningSettings(JSON.parse(localStorage.getItem(storageKey)||'{}'));}catch{}
 const persist=()=>localStorage.setItem(storageKey,JSON.stringify(settings));
 const scene=new THREE.Scene();scene.background=new THREE.Color('#9baeb4');
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.025,150);
@@ -152,7 +153,7 @@ async function load(){
   for(const item of design.objects||[]){let o;if(item.type==='frosted-door'){o=createDoor(item);}else if(item.url){o=(await new GLTFLoader().loadAsync(item.url)).scene;}else{o=new THREE.Mesh(new THREE.BoxGeometry(...item.size),new THREE.MeshStandardMaterial({color:item.color||'#e8dfca',roughness:.65}));}o.name=item.name||'Replacement';o.position.fromArray(item.position);if(item.rotation)o.rotation.set(...item.rotation);if(item.scale)o.scale.fromArray(item.scale);remodel.add(o);}
   if(design.openBathroom)remodel.add(await buildOpenBathroom(settings.scale));
   selectTub(settings.tubOption||1,false);applyBathFinish();
-  selectClosetConfiguration(new URLSearchParams(location.search).get('closetConfig')||settings.closetConfiguration||2,false);
+  selectClosetConfiguration(new URLSearchParams(location.search).get('closetConfig')||settings.closetConfiguration||3,false);
   showerPanel=remodel.getObjectByName('Shower control panel above blue towels');showerPanel?.userData.setRunning($('water').checked);
   waterEffect=remodel.getObjectByName('Animated water / all five heads');if(waterEffect)waterEffect.visible=$('water').checked;
   applyQuality();

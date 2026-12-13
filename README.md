@@ -13,7 +13,7 @@ npm --prefix walkthrough ci
 npm --prefix walkthrough start
 ```
 
-Open http://localhost:8080/?view=remodel. See [viewer controls](walkthrough/README.md). Preferences are saved only in each visitor's browser.
+Open http://localhost:8080/?view=remodel. See [viewer controls](walkthrough/README.md). Every opening starts with Closet Configuration 3, Tub 1, and Burnished bronze. Visitors can switch options during their visit; an explicit `closetConfig` URL parameter overrides the closet default. Navigation and rendering quality preferences remain saved in each visitor's browser.
 
 ## Files and history
 

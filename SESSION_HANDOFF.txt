@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-12: Revision 61 sets every page opening to Closet Configuration 3, Tub 1 and Burnished bronze via default-settings.js. Stored design choices reset on opening; rendering/navigation persist. Explicit closetConfig URL override retained. Full checks and Pages build passed. Snapshot walkthrough/versions/61-opening-defaults/ includes five carried-forward references. USER STANDING INSTRUCTION: every future requested change must also be committed/pushed to GitHub main and Pages deployment verified (recorded in AGENTS.md). Public viewer https://mazwa.github.io/bathroom/.
+
 Latest update 2026-12-12: Project prepared for GitHub repository https://github.com/Mazwa/bathroom with full photos, concepts, original scan and revision history. scripts/build-pages.mjs builds portable static viewer into ignored _site/. .github/workflows/pages.yml runs checks and deploys runtime only to https://mazwa.github.io/bathroom/. GitHub Pages enabled with workflow publishing. Local server/source unchanged. New commits pushed to main redeploy.
 
 Latest update 2026-12-12: Revision 60 extends shared hardwareFinish to vanity.js metal and walk-in-one.js metal (all three configurations and accessories). Selector now labeled Hardware finish - shower, tub, closet & vanity. Stored bronze choice applies on reload, exact original finish restoration tested. Full npm check passed. Snapshot walkthrough/versions/60-bronze-closet-vanity/ has all five carried-forward reference PNGs. Refresh viewer.
@@ -107,6 +109,7 @@ VISUAL QA / TOOLS
 Native computer-use via mcp__cua_repl only for browser interaction. Browser access host unavailable last session; use native Chrome app. Last Chrome window id525748 (refresh inventory if needed). Current tab above revision49preview was visibly loaded and inspected. Current screenshot context may reset between sessions. Read relevant skill if needed. Don't use Playwright/CDP outside CUA.
 CUA activity needs standalone commentary ::browser-complete{title="Past-tense short title"} before non-CUA tool or final. Fresh AX state required after user input. Screenshots/AX can show state one call behind; scan load can take20-40sec. Don't fight active user navigation.
 Last view showed wider rear storage, bins/shoes/linens, gray mirror on right, shortened side run and fixed cabinet towers. Checks passed. No remaining required actions.
+
 
 
 
