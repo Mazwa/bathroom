@@ -1,3 +1,4 @@
+import {createWallPaint} from './wall-paint.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 // Visual reconstruction based on Kohler K-5401 nominal dimensions, not a manufacturer CAD model.
@@ -24,12 +25,12 @@ export function createVeilToilet(){
 }
 export function createCleanToiletRoom(){
  const g=new THREE.Group();g.name='Clean toilet room walls and Veil bidet';
- const paint=new THREE.MeshStandardMaterial({color:'#e9e8e0',roughness:.9}),trim=new THREE.MeshStandardMaterial({color:'#eeece4',roughness:.65});
+ const paint=createWallPaint(),trim=new THREE.MeshStandardMaterial({color:'#eeece4',roughness:.65});
  function panel(name,size,pos,mat=paint){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),mat);m.position.set(...pos);m.name=name;m.receiveShadow=true;g.add(m);return m;}
  panel('Clean left toilet-room wall',[.028,2.45,2.08],[-2.085,.413,.73]);
  panel('Clean wall behind toilet',[.94,2.45,.028],[-.8575,.413,1.133]);
  panel('Clean toilet-room side wall',[.025,2.45,1.43],[-.405,.413,.417]);
- panel('Clean toilet-room ceiling',[1.68,.025,1.43],[-1.245,1.645,.417]);
+ panel('Clean toilet-room ceiling',[1.68,.025,1.43],[-1.245,1.645,.417],new THREE.MeshStandardMaterial({color:'#e9e8e0',roughness:.9}));
  panel('Left room baseboard',[.018,.075,2.08],[-2.061,-.774,.73],trim);
  panel('Toilet back wall baseboard',[.94,.075,.018],[-.8575,-.774,1.109],trim);
  g.add(createVeilToilet(),createOpenToiletDoor());

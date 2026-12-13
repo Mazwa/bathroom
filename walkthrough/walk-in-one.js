@@ -1,3 +1,4 @@
+import {createWallPaint} from './wall-paint.js';
 import {createHamperBay,createRewearBay,createBackCornerStorage} from './closet-accessories.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -9,10 +10,11 @@ export const FIXED_CLOSET_CORNER={minX:-4.18,maxX:-3.10,frontZ:1.62,backZ:1.96};
 export function closetPlanToWorld(rightward,depth){return new THREE.Vector3(WALK_IN_1.planLeftWallX-rightward,WALK_IN_1.floor,WALK_IN_1.entryZ+depth);}
 export function createWalkInOne(configuration=1){
  const c=WALK_IN_1,g=new THREE.Group();g.name=configuration===3?'Closet configuration 3 / L-shaped corner storage':configuration===2?'Closet configuration 2 / wear-again and hamper':'Walk In 1 / actual clothes closet beside toilet';g.userData.configuration=configuration;
- const wood=createReferenceWood(),metal=new THREE.MeshStandardMaterial({color:'#a7aaab',metalness:.92,roughness:.25}),paint=new THREE.MeshStandardMaterial({color:'#eeeae0',roughness:.9}),fronts=[];
+ const wood=createReferenceWood(),metal=new THREE.MeshStandardMaterial({color:'#a7aaab',metalness:.92,roughness:.25}),paint=createWallPaint(),fronts=[];
  metal.userData.bathHardware=true;
  // Reduce environment fill locally so warm cabinet lights produce readable pools and gradients.
- for(const mat of [wood,paint]){mat.envMapIntensity=.16;mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= 0.22;');};mat.customProgramCacheKey=()=> 'closet-led-local-fill-v1';}
+ const ceilingPaint=new THREE.MeshStandardMaterial({color:'#eeeae0',roughness:.9});
+ for(const mat of [wood,paint,ceilingPaint]){mat.envMapIntensity=.16;mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= 0.22;');};mat.customProgramCacheKey=()=> 'closet-led-local-fill-v1';}
  const ledLights=[],ledMaterial=new THREE.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffdfac',emissiveIntensity:2.5,roughness:.35});
  function led(parent,name,width,y,z,intensity=95){
   const strip=new THREE.Mesh(new THREE.BoxGeometry(width,.005,.012),ledMaterial);strip.name=name+' diffuser';strip.position.set(0,y,z);parent.add(strip);
@@ -35,7 +37,7 @@ export function createWalkInOne(configuration=1){
  box(g,'Full-length closet mirror slim backing',[mirrorWidth+.018,mirrorHeight+.018,.008],[mirrorX,mirrorY,corner.frontZ-.009],metal);
  const fullMirror=new THREE.Mesh(new THREE.PlaneGeometry(mirrorWidth,mirrorHeight),new THREE.MeshBasicMaterial({color:'#91999d'}));
  fullMirror.name='Full-length gray mirror / back-right closet wall';fullMirror.position.set(mirrorX,mirrorY,corner.frontZ-.015);fullMirror.rotation.y=Math.PI;g.add(fullMirror);
- box(g,'Clean actual closet ceiling',[c.rightX-c.leftX+.06,.03,c.backZ-c.entryZ+.05],[(c.rightX+c.leftX)/2,1.65,(c.backZ+c.entryZ)/2],paint);
+ box(g,'Clean actual closet ceiling',[c.rightX-c.leftX+.06,.03,c.backZ-c.entryZ+.05],[(c.rightX+c.leftX)/2,1.65,(c.backZ+c.entryZ)/2],ceilingPaint);
  function module(side,index,widthInches,startZ,kind){const width=widthInches*inch*c.runScale,m=new THREE.Group();m.name=`Walk In 1 ${side}${index} / ${kind}`;m.position.set(side==='A'?c.planLeftWallX-depth/2:c.planRightWallX+depth/2,c.floor,startZ+width/2);m.rotation.y=side==='A'?-Math.PI/2:Math.PI/2;g.add(m);
   const low=kind==='long hang'?64*inch:base;
   box(m,'Wood backing',[width,top-low,.019],[0,(top+low)/2,-depth/2]);

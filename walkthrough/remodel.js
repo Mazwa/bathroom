@@ -1,3 +1,4 @@
+import {createWallPaint} from './wall-paint.js';
 import {getShowerNicheLayout,createNicheBottles} from './shower-niche.js';
 import * as THREE from 'three';
 import {createStoneMaterial,createMosaicMaterial} from './materials.js';
@@ -55,7 +56,7 @@ export async function buildOpenBathroom(metersPerUnit=1){
   group.add(createFixedShowerheads(metersPerUnit));
   group.add(createSpaFixtures(metersPerUnit),createTubOptions(metersPerUnit),createCleanTubCeiling());
   group.add(createToiletCabinet(),createReferenceVanity(),createCleanToiletRoom(),createSauna(material),createTubFiller(),createBlueTowelRack(),createHangingRobe(),createWalkInOne(),createWalkInOne(2),createWalkInOne(3),createShowerControl());
-  const entryWall=new THREE.Mesh(new THREE.BoxGeometry(.65,2.042,.045),new THREE.MeshStandardMaterial({color:'#e9e5da',roughness:.92}));
+  const entryWall=new THREE.Mesh(new THREE.BoxGeometry(.65,2.042,.045),createWallPaint());
   entryWall.name='Clean painted wall beside toilet entrance / towels removed';entryWall.position.set(-.715,.209,-.315);group.add(entryWall);
   group.traverse(o=>{if(o.isMesh){o.receiveShadow=true;if(!o.name.includes('floor'))o.castShadow=true;}});
   await addWindowDetails(group);

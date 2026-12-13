@@ -1,3 +1,4 @@
+import {createWallPaint} from './wall-paint.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
@@ -6,7 +7,7 @@ let reflectionDepth=0;
 export const VANITY={left:-4.08,right:-2.13,back:-2.12,front:-1.50,floor:-.812,top:.102};
 export function createReferenceVanity({reflection=true}={}){
  const v=VANITY,g=new THREE.Group();g.name='Double vanity matched to vanity.png';
- const wood=createReferenceWood(),stone=createReferenceQuartz(),white=new THREE.MeshPhysicalMaterial({color:'#faf9f4',roughness:.16,clearcoat:.4,side:THREE.DoubleSide}),metal=new THREE.MeshStandardMaterial({color:'#8c8b80',metalness:.95,roughness:.22}),paint=new THREE.MeshStandardMaterial({color:'#e8e8e0',roughness:.9});
+ const wood=createReferenceWood(),stone=createReferenceQuartz(),white=new THREE.MeshPhysicalMaterial({color:'#faf9f4',roughness:.16,clearcoat:.4,side:THREE.DoubleSide}),metal=new THREE.MeshStandardMaterial({color:'#8c8b80',metalness:.95,roughness:.22}),paint=createWallPaint();
  metal.userData.bathHardware=true;
  const cx=(v.left+v.right)/2,w=v.right-v.left;
  function box(name,size,pos,mat,r=.004){const m=new THREE.Mesh(new RoundedBoxGeometry(...size,3,r),mat);m.name=name;m.position.set(...pos);m.castShadow=m.receiveShadow=true;g.add(m);return m;}
@@ -71,7 +72,7 @@ export function createReferenceVanity({reflection=true}={}){
  // Restore the two entry returns opposite the vanity; leave the center walk-through open.
  for(const [side,x]of [['Left',v.left+.6096/2],['Right',v.right-.6096/2]]){
   box(side+' restored closet-entry wall',[.6096,2.402,.10],[x,.389,-.35],paint);
-  box(side+' closet-entry baseboard',[.6096,.075,.018],[x,-.774,-.409],paint);
+  box(side+' closet-entry baseboard',[.6096,.075,.018],[x,-.774,-.409],new THREE.MeshStandardMaterial({color:'#e8e8e0',roughness:.9}));
   addMirror(side+' small closet-entry mirror',.40,.75,[x,.63,-.409],Math.PI,false);
   const barY=.12,barZ=-.485,barWidth=.3556;
   for(const sign of [-1,1]){
