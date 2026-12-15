@@ -1,5 +1,5 @@
 import {createWallPaint} from './wall-paint.js';
-import {createHamperBay,createRewearBay,createBackCornerStorage} from './closet-accessories.js';
+import {createHamperBay,createRewearBay,createBackCornerStorage,createOutwardShirtRail} from './closet-accessories.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createReferenceWood} from './cabinet-materials.js';
@@ -9,7 +9,7 @@ export const FIXED_CLOSET_CORNER={minX:-4.18,maxX:-3.10,frontZ:1.62,backZ:1.96};
 // Plan coordinates: vanity below page, entrance at depth 0, A at left and B at right.
 export function closetPlanToWorld(rightward,depth){return new THREE.Vector3(WALK_IN_1.planLeftWallX-rightward,WALK_IN_1.floor,WALK_IN_1.entryZ+depth);}
 export function createWalkInOne(configuration=1){
- const c=WALK_IN_1,g=new THREE.Group();g.name=configuration===3?'Closet configuration 3 / L-shaped corner storage':configuration===2?'Closet configuration 2 / wear-again and hamper':'Walk In 1 / actual clothes closet beside toilet';g.userData.configuration=configuration;
+ const c=WALK_IN_1,g=new THREE.Group();g.name=configuration===4?'Closet configuration 4 / outward shirt rails':configuration>=3?'Closet configuration 3 / L-shaped corner storage':configuration===2?'Closet configuration 2 / wear-again and hamper':'Walk In 1 / actual clothes closet beside toilet';g.userData.configuration=configuration;
  const wood=createReferenceWood(),metal=new THREE.MeshStandardMaterial({color:'#a7aaab',metalness:.92,roughness:.25}),paint=createWallPaint(),fronts=[];
  metal.userData.bathHardware=true;
  // Reduce environment fill locally so warm cabinet lights produce readable pools and gradients.
@@ -55,15 +55,15 @@ export function createWalkInOne(configuration=1){
    box(m,'Double-hang dividing shelf',[width-.027,.019,depth-.01],[0,43*inch,0]);
    led(m,'Hanging upper-shelf LED',width-.07,top-.025,depth/2-.045,90);
    led(m,'Hanging divider-shelf LED',width-.07,43*inch-.018,depth/2-.045,75);
-   for(const h of [40,82])rod(m,'Double-hang chrome rod',[-width/2+.03,h*inch,.095],[width/2-.03,h*inch,.095]);
+   for(const h of [40,82]){if(configuration===4)m.add(createOutwardShirtRail(width,depth,h*inch,wood,metal));else rod(m,'Double-hang chrome rod',[-width/2+.03,h*inch,.095],[width/2-.03,h*inch,.095]);}
   }else if(kind==='long hang'){
    box(m,'Shelf above long hanging',[width-.025,.019,depth-.01],[0,66*inch,0]);led(m,'Long-hang undershelf LED',width-.07,66*inch-.018,depth/2-.045,95);rod(m,'Long-hang chrome rod',[-width/2+.03,64*inch,.095],[width/2-.03,64*inch,.095]);
   }else if(kind==='rewear'){
-   m.add(createRewearBay(width,depth,wood,metal));led(m,'Wear-again upper LED',width-.07,top-.025,depth/2-.045,90);
+   m.add(createRewearBay(width,depth,wood,metal,configuration===4));led(m,'Wear-again upper LED',width-.07,top-.025,depth/2-.045,90);
   }else if(kind==='hamper'){
-   const shirtsAbove=configuration===3;
+   const shirtsAbove=configuration>=3;
    const hamper=createHamperBay(width,depth,wood,metal,!shirtsAbove);m.add(hamper);g.userData.hamper=hamper;
-   if(shirtsAbove){rod(m,'Shirt hanging rod above hamper',[-width/2+.03,82*inch,.095],[width/2-.03,82*inch,.095]);led(m,'Hamper shirt-hanging upper LED',width-.07,top-.025,depth/2-.045,90);}
+   if(shirtsAbove){if(configuration===4)m.add(createOutwardShirtRail(width,depth,82*inch,wood,metal));else rod(m,'Shirt hanging rod above hamper',[-width/2+.03,82*inch,.095],[width/2-.03,82*inch,.095]);led(m,'Hamper shirt-hanging upper LED',width-.07,top-.025,depth/2-.045,90);}
    else led(m,'Hamper folded-storage LED',width-.07,1.65-.018,depth/2-.045,70);
   }else if(kind==='shelves'){
    for(const h of [8,24,40,56,71])box(m,'Adjustable wood shelf',[width-.025,.019,depth-.01],[0,h*inch,0]);
@@ -82,9 +82,9 @@ export function createWalkInOne(configuration=1){
   z+=module('A',3,movableWidth,z,'rewear');
  }else for(const [i,w]of c.aWidthsInches.entries())z+=module('A',i+1,w,z,['drawer tower','double hang','double hang','long hang'][i]);
  // B is viewed from the opposite side in the elevation: shelves at entry, drawer tower at the far end.
- z=c.entryZ;for(const i of [2,1,0])z+=module('B',i+1,c.bWidthsInches[i],z,(configuration===3?['drawer tower','hamper','shelves']:configuration===2?['drawer tower','double hang','hamper']:['drawer tower','double hang','shelves'])[i]);
+ z=c.entryZ;for(const i of [2,1,0])z+=module('B',i+1,c.bWidthsInches[i],z,(configuration>=3?['drawer tower','hamper','shelves']:configuration===2?['drawer tower','double hang','hamper']:['drawer tower','double hang','shelves'])[i]);
  if(configuration!==1){
-  const backStorage=createBackCornerStorage(wood,metal,configuration===3);g.add(backStorage);
+  const backStorage=createBackCornerStorage(wood,metal,configuration>=3);g.add(backStorage);
   const strip=new THREE.Mesh(new THREE.BoxGeometry(.85,.005,.012),ledMaterial);strip.name='Back storage upper LED diffuser';strip.position.set(-2.615,1.34,1.65);g.add(strip);
   const backLight=new THREE.RectAreaLight('#ffe2b6',65,.85,.018);backLight.name='Back storage upper LED light';backLight.position.set(-2.615,1.33,1.65);backLight.rotation.x=-Math.PI/2;backLight.userData.baseIntensity=65;g.add(backLight);ledLights.push(backLight);
  }

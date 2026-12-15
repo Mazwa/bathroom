@@ -55,7 +55,7 @@ export async function buildOpenBathroom(metersPerUnit=1){
   surface('Solid half wall / tiled cap',rect(wall.left,wall.back,wall.right,wall.front),[],'floor',wall.top);
   group.add(createFixedShowerheads(metersPerUnit));
   group.add(createSpaFixtures(metersPerUnit),createTubOptions(metersPerUnit),createCleanTubCeiling());
-  group.add(createToiletCabinet(),createReferenceVanity(),createCleanToiletRoom(),createSauna(material),createTubFiller(),createBlueTowelRack(),createHangingRobe(),createWalkInOne(),createWalkInOne(2),createWalkInOne(3),createShowerControl());
+  group.add(createToiletCabinet(),createReferenceVanity(),createCleanToiletRoom(),createSauna(material),createTubFiller(),createBlueTowelRack(),createHangingRobe(),createWalkInOne(),createWalkInOne(2),createWalkInOne(3),createWalkInOne(4),createShowerControl());
   const entryWall=new THREE.Mesh(new THREE.BoxGeometry(.65,2.042,.045),createWallPaint());
   entryWall.name='Clean painted wall beside toilet entrance / towels removed';entryWall.position.set(-.715,.209,-.315);group.add(entryWall);
   group.traverse(o=>{if(o.isMesh){o.receiveShadow=true;if(!o.name.includes('floor'))o.castShadow=true;}});

@@ -63,17 +63,17 @@ $('saunaView').onclick=()=>reviewDetail([.65,-2.16],[2.5,.40,-2.24]);
 $('toiletRoomView').onclick=()=>reviewDetail([-1.40,-.18],[-.95,-.30,.80]);
 $('toiletView').onclick=()=>reviewDetail([-1.65,.20],[-1.665,.23,1.50]);
 function selectClosetConfiguration(value,showView=true){
- const option=[1,2,3].includes(Number(value))?Number(value):2;
- const first=remodel.getObjectByName('Walk In 1 / actual clothes closet beside toilet'),second=remodel.getObjectByName('Closet configuration 2 / wear-again and hamper');const third=remodel.getObjectByName('Closet configuration 3 / L-shaped corner storage');if(!first||!second||!third)return;
- first.visible=option===1;second.visible=option===2;third.visible=option===3;walkInOne=[first,second,third][option-1];
+ const option=[1,2,3,4].includes(Number(value))?Number(value):2;
+ const first=remodel.getObjectByName('Walk In 1 / actual clothes closet beside toilet'),second=remodel.getObjectByName('Closet configuration 2 / wear-again and hamper');const third=remodel.getObjectByName('Closet configuration 3 / L-shaped corner storage');const fourth=remodel.getObjectByName('Closet configuration 4 / outward shirt rails');if(!first||!second||!third||!fourth)return;
+ first.visible=option===1;second.visible=option===2;third.visible=option===3;fourth.visible=option===4;walkInOne=[first,second,third,fourth][option-1];
  settings.closetConfiguration=option;persist();
- for(const n of [1,2,3])$('closetConfig'+n).setAttribute('aria-pressed',String(n===option));
- $('closetConfigNote').textContent=option===3?'Configuration 3: continuous L-shaped back and left-wall shelving, tilt-out hamper and wear-again station.':option===1?'Configuration 1: preserved original closet layout.':'Configuration 2: wide back shelves with clear approach, tilt-out hamper, rounded pants saddle and wear-again shirt bar.';
+ for(const n of [1,2,3,4])$('closetConfig'+n).setAttribute('aria-pressed',String(n===option));
+ $('closetConfigNote').textContent=option===4?'Configuration 4: Configuration 3 with wall-projecting shirt rails and forward-facing shirts on both sides.':option===3?'Configuration 3: continuous L-shaped back and left-wall shelving, tilt-out hamper and wear-again station.':option===1?'Configuration 1: preserved original closet layout.':'Configuration 2: wide back shelves with clear approach, tilt-out hamper, rounded pants saddle and wear-again shirt bar.';
  $('closetHamper').hidden=option===1;$('closetDetails').hidden=option===1;updateHamperLabel();$('closetFronts').textContent=walkInOne.userData.frontsHidden?'Show closet door fronts':'Show behind closet doors';applyClosetLEDs();renderer.shadowMap.needsUpdate=true;
  if(showView)$('closetView').click();
 }
 function updateHamperLabel(){const hamper=walkInOne?.userData.hamper;$('closetHamper').textContent=hamper?.userData.open?'Close tilt-out hamper':'Open tilt-out hamper';}
-for(const n of [1,2,3])$('closetConfig'+n).onclick=()=>selectClosetConfiguration(n);
+for(const n of [1,2,3,4])$('closetConfig'+n).onclick=()=>selectClosetConfiguration(n);
 $('closetDetails').onclick=()=>reviewDetail([-3.05,.65],[-3.7,-.02,.22]);
 $('closetHamper').onclick=()=>{walkInOne?.userData.hamper?.userData.toggle();updateHamperLabel();renderer.shadowMap.needsUpdate=true;};
 $('closetView').onclick=()=>reviewDetail([-3.08,-.85],[-3.08,.22,.85]);

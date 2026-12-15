@@ -2,6 +2,23 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 function box(parent,name,size,pos,material,r=.003){const m=new THREE.Mesh(new RoundedBoxGeometry(...size,3,r),material);m.name=name;m.position.set(...pos);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
 function rod(parent,name,a,b,r,material){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,start.distanceTo(end),24),material);m.position.copy(start).lerp(end,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.sub(start).normalize());m.name=name;parent.add(m);return m;}
+export function createOutwardShirtRail(width,depth,height,wood,metal){
+ const g=new THREE.Group();g.name='Outward shirt rail and example shirts';
+ rod(g,'Wall-mounted outward shirt pole',[0,height,-depth/2+.012],[0,height,depth/2-.015],.012,metal);
+ box(g,'Outward rail wall mounting plate',[.065,.065,.012],[0,height,-depth/2+.018],metal);
+ rod(g,'Outward rail end stop',[0,height-.018,depth/2-.015],[0,height+.018,depth/2-.015],.016,metal);
+ const half=Math.min(.21,(width-.06)/2),scale=half/.24;
+ for(const [i,z]of [-.09,.005,.10].entries()){
+  const hanger=new THREE.Group();hanger.name='Forward-facing shirt on hanger';hanger.position.set(0,height-.028,z);g.add(hanger);
+  for(const [a,b]of [[[0,0,0],[-half*.72,-.09,0]],[[-half*.72,-.09,0],[half*.72,-.09,0]],[[half*.72,-.09,0],[0,0,0]]])rod(hanger,'Wood shirt hanger',a,b,.005,wood);
+  rod(hanger,'Shirt hanger hook',[0,0,0],[0,.035,0],.003,metal);
+  const points=[[-.035,-.025],[-.16,-.09],[-.24,-.23],[-.16,-.27],[-.14,-.19],[-.14,-.59],[.14,-.59],[.14,-.19],[.16,-.27],[.24,-.23],[.16,-.09],[.035,-.025]];
+  const shape=new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x*scale,y)));
+  const shirt=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:['#aac2c9','#eee3cf','#94aaa0'][i],roughness:.97,side:THREE.DoubleSide}));
+  shirt.name='Shirt facing out from wall';shirt.position.z=.006;shirt.castShadow=shirt.receiveShadow=true;hanger.add(shirt);
+ }
+ return g;
+}
 export function createHamperBay(width,depth,wood,metal,upperShelves=true){
  const g=new THREE.Group();g.name='Configuration 2 tilt-out hamper';
  const bottom=.2232,top=.97,front=depth/2+.012;
@@ -23,7 +40,7 @@ export function createHamperBay(width,depth,wood,metal,upperShelves=true){
  if(upperShelves)for(const y of [1.26,1.65,2.02])box(g,'Hamper bay upper folded-storage shelf',[width-.03,.019,depth-.015],[0,y,0],wood);
  return g;
 }
-export function createRewearBay(width,depth,wood,metal){
+export function createRewearBay(width,depth,wood,metal,outward=false){
  const g=new THREE.Group();g.name='Configuration 2 wear-again station';
  const saddleWidth=width-.07,r=.0762,cy=.98,cz=.045;
  // A six-inch-diameter half-round saddle avoids a sharp crease across draped pants.
@@ -33,6 +50,7 @@ export function createRewearBay(width,depth,wood,metal){
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(indices);geo.computeVertexNormals();const mat=wood.clone();mat.side=THREE.DoubleSide;
  const saddle=new THREE.Mesh(geo,mat);saddle.name='Six-inch half-round wooden pants saddle';saddle.castShadow=saddle.receiveShadow=true;g.add(saddle);
  for(const x of [-saddleWidth/2,saddleWidth/2]){const disk=new THREE.Mesh(new THREE.CircleGeometry(r,40,0,Math.PI),wood);disk.rotation.y=Math.PI/2;disk.position.set(x,cy,cz);g.add(disk);rod(g,'Pants saddle concealed support',[x,cy,-depth/2],[x,cy,cz],.009,metal);}
+ if(outward)g.add(createOutwardShirtRail(width,depth,1.92,wood,metal));else{
  rod(g,'Short wear-again shirt hanging rod',[-width/2+.035,1.92,.09],[width/2-.035,1.92,.09],.012,metal);
  const shirtMat=new THREE.MeshStandardMaterial({color:'#aac2c9',roughness:.97,side:THREE.DoubleSide});
  for(const x of [-.105,.105]){
@@ -41,6 +59,7 @@ export function createRewearBay(width,depth,wood,metal){
   rod(hanger,'Hanger hook',[0,0,0],[0,.04,0],.003,metal);
   const shape=new THREE.Shape([new THREE.Vector2(-.035,-.025),new THREE.Vector2(-.16,-.09),new THREE.Vector2(-.24,-.23),new THREE.Vector2(-.16,-.27),new THREE.Vector2(-.14,-.19),new THREE.Vector2(-.14,-.59),new THREE.Vector2(.14,-.59),new THREE.Vector2(.14,-.19),new THREE.Vector2(.16,-.27),new THREE.Vector2(.24,-.23),new THREE.Vector2(.16,-.09),new THREE.Vector2(.035,-.025)]);
   const shirt=new THREE.Mesh(new THREE.ShapeGeometry(shape),shirtMat);shirt.name='Shirt reserved to wear again';shirt.position.z=.006;hanger.add(shirt);
+ }
  }
  const pants=new THREE.MeshStandardMaterial({color:'#797b7c',roughness:1,side:THREE.DoubleSide});
  for(const x of [-.10,-.025]){box(g,'Draped trouser leg',[.065,.43,.018],[x,cy-.205,cz+r+.009],pants,.006);box(g,'Trouser fold over rounded saddle',[.065,.015,r*2],[x,cy+r+.008,cz],pants,.006);}

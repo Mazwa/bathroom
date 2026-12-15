@@ -364,3 +364,10 @@ for(const saved of [{},{closetConfiguration:1,tubOption:5,hardwareFinish:'chrome
  opening.tubOption=5;assert.equal(createOpeningSettings(opening).tubOption,1,'Reopening restores shared design');
 }
 console.log('PASS: every opening uses closet 3, tub 1 and bronze while preserving navigation/quality preferences.');
+
+const outwardCloset=createWalkInOne(4);outwardCloset.updateMatrixWorld(true);let outwardRailCount=0,exampleShirtCount=0;
+outwardCloset.traverse(o=>{if(o.name==='Wall-mounted outward shirt pole'){outwardRailCount++;const axis=new THREE.Vector3(0,1,0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));assert(Math.abs(axis.x)>.999,'Rails project perpendicular to side walls');}if(o.name==='Shirt facing out from wall')exampleShirtCount++;});
+assert.equal(outwardRailCount,4);assert.equal(exampleShirtCount,12);
+for(const side of ['A','B']){const tower=outwardCloset.children.find(o=>o.userData.side===side&&o.userData.kind==='drawer tower'),original=createWalkInOne(3).children.find(o=>o.userData.side===side&&o.userData.kind==='drawer tower');assert(tower.position.equals(original.position));assert(tower.rotation.equals(original.rotation));}
+assert(outwardCloset.userData.hamper);assert(outwardCloset.getObjectByName('Configuration 3 L-shaped back-corner storage'));
+console.log('PASS: config 4 has four perpendicular shirt rails, twelve shirts, preserved towers and L storage.');
