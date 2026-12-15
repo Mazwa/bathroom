@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createReferenceWood} from './cabinet-materials.js';
 // Source: Walk-In 1, PDF pages 2-4. Horizontal bay proportions fitted to the uncalibrated scan.
-export const WALK_IN_1={leftX:-4.04,rightX:-2.13,entryZ:-.28,backZ:1.94,floor:-.812,topInches:86,clearanceInches:8,depth:.3556,aWidthsInches:[24,24,24,24],bWidthsInches:[30,28,18],runScale:2.22/(96*.0254),planLeftWallX:-2.13,planRightWallX:-4.04};
+export const WALK_IN_1={leftX:-4.04,rightX:-2.13,entryZ:-.28,backZ:1.94+8*.0254,floor:-.812,topInches:86,clearanceInches:8,depth:.3556,aWidthsInches:[24,24,24,24],bWidthsInches:[30,28,18],runScale:2.22/(96*.0254),planLeftWallX:-2.13,planRightWallX:-4.04};
 export const FIXED_CLOSET_CORNER={minX:-4.18,maxX:-3.10,frontZ:1.62,backZ:1.96};
 // Plan coordinates: vanity below page, entrance at depth 0, A at left and B at right.
 export function closetPlanToWorld(rightward,depth){return new THREE.Vector3(WALK_IN_1.planLeftWallX-rightward,WALK_IN_1.floor,WALK_IN_1.entryZ+depth);}
@@ -32,6 +32,7 @@ export function createWalkInOne(configuration=1){
  box(g,'Actual closet back wall',[c.planLeftWallX-corner.maxX+.03,2.46,.028],[(c.planLeftWallX+corner.maxX)/2,.418,c.backZ+.02],paint);
  const fixedWall=box(g,'Fixed original back-right closet wall',[corner.maxX-corner.minX,2.46,corner.backZ-corner.frontZ],[(corner.minX+corner.maxX)/2,.418,(corner.frontZ+corner.backZ)/2],paint);
  fixedWall.userData.fixedExistingWall=true;
+ box(g,'Extended return beside deeper back-left recess',[.028,2.46,c.backZ+.02-corner.backZ],[corner.maxX-.014,.418,(c.backZ+.02+corner.backZ)/2],paint);
  // Back-right fixed corner wall, facing the closet entrance (negative Z).
  if(configuration!==5){
  const mirrorWidth=20*.0254,mirrorHeight=66*.0254,mirrorX=-3.38,mirrorY=c.floor+.15+mirrorHeight/2;
@@ -81,7 +82,7 @@ export function createWalkInOne(configuration=1){
  }
  // Configuration 2 stops the side bays 420mm before the back shelf fronts.
  // That clear approach is deliberate: the back unit must be reachable across its full width.
- const aEnd=configuration!==1?1.20:c.backZ;
+ const aEnd=configuration!==1?1.20:1.94;
  let z=c.entryZ;
  if(configuration!==1){
   z+=module('A',1,24,z,'drawer tower');

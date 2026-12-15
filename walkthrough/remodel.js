@@ -10,7 +10,7 @@ import {createShowerWater} from './water.js';
 import {createReferenceVanity} from './vanity.js';
 import {createCleanToiletRoom} from './toilet.js';
 import {createBlueTowelRack,createHangingRobe} from './towels.js';
-import {createWalkInOne} from './walk-in-one.js';
+import {createWalkInOne,WALK_IN_1} from './walk-in-one.js';
 import {createShowerControl} from './shower-control.js';
 import {createSauna,createTubFiller,SAUNA} from './sauna.js';
 export async function buildOpenBathroom(metersPerUnit=1){
@@ -35,7 +35,7 @@ export async function buildOpenBathroom(metersPerUnit=1){
   surface('Two-inch mosaic floor / original dark-brown wet area only',rect(wet.minX,wet.minZ,wet.maxX,wet.maxZ),[],'floor',-.812,mosaic);
   surface('Entry and toilet floor / transition aligned to former towel wall',getEntryFloorOutline(),[],'floor',-.812);
   surface('Vanity and connecting hall floor',rect(-4.08,-2.13,-2.08,-.28),[],'floor',-.812);
-  surface('Actual Walk In 1 closet floor',[[-4.08,-.28],[-2.08,-.28],[-2.08,1.96],[-3.10,1.96],[-3.10,1.62],[-4.08,1.62]],[],'floor',-.812,closetFloor);
+  surface('Actual Walk In 1 closet floor',[[-4.08,-.28],[-2.08,-.28],[-2.08,WALK_IN_1.backZ+.02],[-3.10,WALK_IN_1.backZ+.02],[-3.10,1.62],[-4.08,1.62]],[],'floor',-.812,closetFloor);
   surface('Closet floor',rect(-6.02,-1.61,-4.08,-.18),[],'floor',-.812);
   const niche=getShowerNicheLayout(metersPerUnit);
   surface('Back wall / shower window filled',rect(-2.07,-.83,2.025,1.565),[[-1.655,-.275,-.87,1.345],[niche.left,niche.bottom,niche.right,niche.top]],'z',-2.955);

@@ -394,6 +394,19 @@
         2.04,
         -1.48
       ]
+    },
+    {
+      "name": "Clear former back-left closet wall for eight-inch deeper recess",
+      "min": [
+        -3.099,
+        -0.95,
+        1.9
+      ],
+      "max": [
+        -2.075,
+        1.95,
+        2.1832
+      ]
     }
   ],
   "objects": [],
