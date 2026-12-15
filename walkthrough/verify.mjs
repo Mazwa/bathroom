@@ -371,3 +371,12 @@ assert.equal(outwardRailCount,4);assert.equal(exampleShirtCount,12);
 for(const side of ['A','B']){const tower=outwardCloset.children.find(o=>o.userData.side===side&&o.userData.kind==='drawer tower'),original=createWalkInOne(3).children.find(o=>o.userData.side===side&&o.userData.kind==='drawer tower');assert(tower.position.equals(original.position));assert(tower.rotation.equals(original.rotation));}
 assert(outwardCloset.userData.hamper);assert(outwardCloset.getObjectByName('Configuration 3 L-shaped back-corner storage'));
 console.log('PASS: config 4 has four perpendicular shirt rails, twelve shirts, preserved towers and L storage.');
+
+const bareCloset=createWalkInOne(5);assert.equal(bareCloset.name,'Closet configuration 5 / bare room');
+assert(bareCloset.getObjectByName('Fixed original back-right closet wall').userData.fixedExistingWall);
+assert(bareCloset.getObjectByName('Clean actual closet ceiling'));assert(bareCloset.getObjectByName('Closet ceiling light'));
+assert.equal(bareCloset.children.length,7,'Only four wall meshes, ceiling, ceiling fixture and overhead light');
+assert(!bareCloset.userData.hamper);assert(!bareCloset.getObjectByName('Full-length gray mirror / back-right closet wall'));
+for(const item of bareCloset.children)assert(!item.userData.kind,'No cabinet modules');
+assert.equal(bareCloset.userData.toggleFronts(),false);bareCloset.userData.setLEDLevel(0);
+console.log('PASS: bare config 5 retains room shell and light with no cabinets, storage or accessories.');

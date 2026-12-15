@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-15: Revision 64 adds Closet Configuration 5 - Bare room. Early return after shell in walk-in-one.js: no cabinetry, storage, rods, garments, mirror or cabinet LEDs. Fixed back corner and entry walls preserved; overhead lighting retained. Configs 1-4 and default 3 preserved. URL closetConfig=5. Full checks and Pages build passed; snapshot walkthrough/versions/64-bare-closet/ includes five carried-forward references. Publish per standing instruction.
+
 Latest update 2026-12-15: Revision 63 adds Closet Configuration 4 based on 3, with wall-projecting shirt rails in A2 (two heights), A3 wear-again, B2 above hamper. Twelve forward-facing example shirts; mounting plates/end stops. Original configurations/towers/L storage preserved. Opening default remains Config 3; closetConfig=4 URL supported. Full checks and Pages build passed. Snapshot walkthrough/versions/63-outward-shirt-rails/ has five carried-forward reference PNGs. Publish per standing instruction.
 
 Latest update 2026-12-13: Revision 62 changes painted walls in toilet, vanity, closet (all configs) and adjoining entry returns to soft warm ivory #eee5d5 using wall-paint.js. Ceilings and baseboards retain previous colors; tile, cabinetry, hardware and geometry preserved. Full npm check and Pages build passed. Snapshot walkthrough/versions/62-warm-ivory-walls/ includes five carried-forward concept reference PNGs. Push/deploy per standing instruction.
@@ -113,6 +115,7 @@ VISUAL QA / TOOLS
 Native computer-use via mcp__cua_repl only for browser interaction. Browser access host unavailable last session; use native Chrome app. Last Chrome window id525748 (refresh inventory if needed). Current tab above revision49preview was visibly loaded and inspected. Current screenshot context may reset between sessions. Read relevant skill if needed. Don't use Playwright/CDP outside CUA.
 CUA activity needs standalone commentary ::browser-complete{title="Past-tense short title"} before non-CUA tool or final. Fresh AX state required after user input. Screenshots/AX can show state one call behind; scan load can take20-40sec. Don't fight active user navigation.
 Last view showed wider rear storage, bins/shoes/linens, gray mirror on right, shortened side run and fixed cabinet towers. Checks passed. No remaining required actions.
+
 
 
 
