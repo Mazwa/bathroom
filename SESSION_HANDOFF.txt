@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-16: Revision73 adds Tub7 Aquatica True Ofuro (51.5x36.25x33.75in from manufacturer PDF; product table differs .25in). true-ofuro-tub.js tapered oval, raised backrest/seat, white body, selectable bronze metal. Same orientation asTub6, lowerend-window(-Z); same88.1mm sidegap and50mm reargap. Tub6 retained. UI/URL tubOption=7 supported. Defaults3/1/bronze unchanged. Full checks/build passed; visual preview blocked by native Chrome activation failure twice. Snapshot walkthrough/versions/73-true-ofuro-option/ has5carried-forward reference PNGs and manufacturer drawing. Publish per standing instruction.
+
 Latest update 2026-12-16: Revision72 shifts Tub6 Ofuro Nano1.5in right (+X) away from faucet wall. Side clearance88.1mm;50mm end clearance and orientation unchanged. Source ofuro-nano-tub.js; checks at two scales and Pages build passed. Snapshot walkthrough/versions/72-ofuro-shift-right/ has5carried-forward concept references. Publish per standing instruction.
 
 Latest update 2026-12-16: Revision71 REPLACES Tub6 with Aquatica True Ofuro Nano matte white48.75x31.25x37.25in, same long-axisZ asTub1. Lower/shorter-height end toward window(-Z); raised backrest/seat toward room(+Z). New ofuro-nano-tub.js approximates manufacturer drawing (PDF in snapshot71), shell/seat/drain/overflow; bronze selector affects metal only. Fixed filler unchanged, UI flags height/reach review. Full checks/build passed; inspected in Chrome. Snapshot walkthrough/versions/71-aquatica-ofuro-nano/ has5carried-forward concept reference PNGs. Opening defaults3/1/bronze retained. Publish per standing instruction.

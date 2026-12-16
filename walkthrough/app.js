@@ -51,11 +51,11 @@ function reviewDetail(position,target){closetPlanActive=false;$('closetPlanLabel
 function selectTub(option,showView=true){
  const tubs=remodel.getObjectByName('Selectable tub options');if(!tubs)return;
  tubs.userData.select(option);settings.tubOption=tubs.userData.selected;persist();
- for(let n=1;n<=6;n++)$('tubOption'+n).setAttribute('aria-pressed',String(n===settings.tubOption));
- $('tubOptionNote').textContent=['','Tub 1: current 47.25 x 27.55-inch tub.','Tub 2: current tub rotated 90 degrees.','Tub 3: same as Tub 1, shifted 7 inches right toward the end-window center.','Tub 4: current 47.25 x 27.55-inch tub angled across the corner between the walls.','Tub 5: oval concept, 52.25 x 31.55 inches, lengthwise in the same direction as Tub 1.','Tub 6: Aquatica True Ofuro Nano, 48.75 x 31.25 x 37.25 inches, matte white; aligned like Tub 1 with the lower end toward the window. Integral seat and raised backrest. Filler height and reach need review for this taller tub.'][settings.tubOption];
+ for(let n=1;n<=7;n++)$('tubOption'+n).setAttribute('aria-pressed',String(n===settings.tubOption));
+ $('tubOptionNote').textContent=['','Tub 1: current 47.25 x 27.55-inch tub.','Tub 2: current tub rotated 90 degrees.','Tub 3: same as Tub 1, shifted 7 inches right toward the end-window center.','Tub 4: current 47.25 x 27.55-inch tub angled across the corner between the walls.','Tub 5: oval concept, 52.25 x 31.55 inches, lengthwise in the same direction as Tub 1.','Tub 6: Aquatica True Ofuro Nano, 48.75 x 31.25 x 37.25 inches, matte white; aligned like Tub 1 with the lower end toward the window. Integral seat and raised backrest. Filler height and reach need review for this taller tub.','Tub 7: Aquatica True Ofuro, 51.5 x 36.25 x 33.75 inches per manufacturer drawing; matte white, tapered oval body with integral seat. Same orientation and faucet-wall gap as Tub 6, lower end toward window. Filler height and reach need review.'][settings.tubOption];
  renderer.shadowMap.needsUpdate=true;if(showView)$('tubView').click();
 }
-for(let n=1;n<=6;n++)$('tubOption'+n).onclick=()=>selectTub(n);
+for(let n=1;n<=7;n++)$('tubOption'+n).onclick=()=>selectTub(n);
 $('tubView').onclick=()=>reviewDetail([0,-.6],[-1.35,.22,-2.2]);
 $('spraysView').onclick=()=>{const center=(.88-.4572/settings.scale+1.87-.1524/settings.scale)/2;reviewDetail([center,-2.6],[center,-.04,-1.555]);};
 $('vanityView').onclick=()=>reviewDetail([-3.10,-.18],[-3.10,.23,-2.12]);

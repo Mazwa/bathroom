@@ -343,7 +343,7 @@ const {applyHardwareFinish}=await import('./hardware-finish.js');
 const finishGroup=new THREE.Group();finishGroup.add(createSpaFixtures(),createFixedShowerheads(),createTubOptions(),createTubFiller(),createShowerControl(),createBlueTowelRack(),createHangingRobe(),createSauna());
 const hardwareMaterials=new Set();finishGroup.traverse(o=>{if(o.material?.userData.bathHardware)hardwareMaterials.add(o.material);});
 for(const group of finishGroup.children){let tagged=false;group.traverse(o=>{if(o.material?.userData.bathHardware)tagged=true;});assert(tagged,group.name+' has finishable hardware');}
-assert.equal(hardwareMaterials.size,14);
+assert.equal(hardwareMaterials.size,15);
 const originalFinishes=[...hardwareMaterials].map(m=>[m,m.color.getHex(),m.roughness,m.metalness]);
 applyHardwareFinish(finishGroup,'bronze');for(const m of hardwareMaterials)assert.equal(m.color.getHexString(),'765039');
 applyHardwareFinish(finishGroup,'chrome');for(const [m,c,r,metal]of originalFinishes){assert.equal(m.color.getHex(),c);assert.equal(m.roughness,r);assert.equal(m.metalness,metal);}
@@ -438,3 +438,13 @@ for(const scale of [1,1.15]){
 }
 console.log('PASS: replacement Tub6 Ofuro Nano dimensions, lengthwise orientation, lower end toward window, seat, clearances and white finish.');
 
+const {TRUE_OFURO}=await import('./true-ofuro-tub.js');
+for(const scale of [1,1.15]){
+ const t=createSoakingTub(scale,7),nano=createSoakingTub(scale,6);t.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(t,true),v=b.getSize(new THREE.Vector3());
+ assert.equal(t.userData.model,'Aquatica True Ofuro');assert.equal(t.rotation.y,nano.rotation.y);assert(t.userData.lowerEndTowardWindow);
+ for(const [axis,dimension] of [['x','width'],['y','height'],['z','length']])assert(Math.abs(v[axis]*scale-TRUE_OFURO[dimension])<.001,'True Ofuro '+dimension);
+ assert(Math.abs(b.min.x-(-1.95+(.05+1.5*.0254)/scale))<.001);assert(Math.abs(b.min.z-(-2.955+.05/scale))<.001);assert(b.max.x<getFixtureLayout().halfWall.left);assert(b.max.z<-1.46);
+ const shell=t.getObjectByName('True Ofuro hollow matte white sculpted shell');assert([...shell.geometry.attributes.normal.array].every(Number.isFinite));assert(t.getObjectByName('True Ofuro integral raised seat / away from window'));const color=shell.material.color.getHex();applyHardwareFinish(t,'bronze');assert.equal(shell.material.color.getHex(),color);
+}
+const sevenTubs=createTubOptions();assert.equal(sevenTubs.children.length,7);sevenTubs.userData.select(7);assert.equal(sevenTubs.children.filter(t=>t.visible).length,1);assert.equal(sevenTubs.children.find(t=>t.visible).userData.model,'Aquatica True Ofuro');sevenTubs.userData.select(6);assert.equal(sevenTubs.children.find(t=>t.visible).userData.model,'Aquatica True Ofuro Nano');
+console.log('PASS: additional True Ofuro option7 matches manufacturer drawing, tapered oval fit, seat, bronze hardware and exclusive selection; Nano retained.');
