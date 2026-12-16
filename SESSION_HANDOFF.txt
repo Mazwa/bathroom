@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-16: Revision 66 adds Configuration 6 - Wood inspiration. wood-closet.js adapts second wood closet on Bella Domicile custom-closet-system-madison-wi page: framed walnut drawers (12), crown/pilasters, open cubbies, hanging/display bays, warm LEDs. Six side modules + rear dresser in corrected deeper recess; fixed corner preserved. No island; modeled aisle about47in. Bronze/LED/front-toggle supported. Default remains3. Full checks/Pages build passed and preview visually inspected. Snapshot walkthrough/versions/66-wood-closet-inspiration/ has five carried-forward concept reference PNGs. Publish per standing instruction.
+
 Latest update 2026-12-15: Revision 65 deepens recessed back-LEFT corner 8 inches (+Z .2032m), all five closet shells. WALK_IN_1.backZ now 2.1432 (rear wall center2.1632). Extend floor/ceiling/left wall and add return along x=-3.10 beyond fixed corner. Closer back-right wall FIXED_CLOSET_CORNER unchanged (z1.62..1.96); cabinets and shelves unchanged. Scan mask removes former left rear wall, original scan preserved. Full checks/Pages build passed; snapshot walkthrough/versions/65-deeper-back-left-recess/ has five carried-forward references. Publish per standing instruction.
 
 Latest update 2026-12-15: Revision 64 adds Closet Configuration 5 - Bare room. Early return after shell in walk-in-one.js: no cabinetry, storage, rods, garments, mirror or cabinet LEDs. Fixed back corner and entry walls preserved; overhead lighting retained. Configs 1-4 and default 3 preserved. URL closetConfig=5. Full checks and Pages build passed; snapshot walkthrough/versions/64-bare-closet/ includes five carried-forward references. Publish per standing instruction.
@@ -117,6 +119,7 @@ VISUAL QA / TOOLS
 Native computer-use via mcp__cua_repl only for browser interaction. Browser access host unavailable last session; use native Chrome app. Last Chrome window id525748 (refresh inventory if needed). Current tab above revision49preview was visibly loaded and inspected. Current screenshot context may reset between sessions. Read relevant skill if needed. Don't use Playwright/CDP outside CUA.
 CUA activity needs standalone commentary ::browser-complete{title="Past-tense short title"} before non-CUA tool or final. Fresh AX state required after user input. Screenshots/AX can show state one call behind; scan load can take20-40sec. Don't fight active user navigation.
 Last view showed wider rear storage, bins/shoes/linens, gray mirror on right, shortened side run and fixed cabinet towers. Checks passed. No remaining required actions.
+
 
 
 

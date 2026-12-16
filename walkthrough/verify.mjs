@@ -388,3 +388,12 @@ for(const option of [1,2,3,4,5]){
  const ret=room.getObjectByName('Extended return beside deeper back-left recess');assert(Math.abs(ret.geometry.parameters.depth-8*.0254)<1e-9);
 }
 console.log('PASS: all closet shells gain eight inches at back-left recess; fixed closer wall remains unchanged.');
+
+const woodCloset=createWalkInOne(6);woodCloset.updateMatrixWorld(true);
+assert.equal(woodCloset.name,'Closet configuration 6 / wood inspiration');assert(woodCloset.getObjectByName('Extended return beside deeper back-left recess'));
+assert.equal(woodCloset.children.filter(o=>o.name.startsWith('Wood inspiration')).length,7);
+let framedDrawers=0;woodCloset.traverse(o=>{if(o.name==='Framed walnut drawer front')framedDrawers++;});assert.equal(framedDrawers,12);
+const rearWood=woodCloset.getObjectByName('Wood inspiration recessed back dresser'),rearWoodBox=new THREE.Box3().setFromObject(rearWood);assert(rearWoodBox.min.x>FIXED_CLOSET_CORNER.maxX);assert(rearWoodBox.max.z<WALK_IN_1.backZ+.03);
+assert(woodCloset.userData.aisleWidthMeters>1.19);assert.equal(woodCloset.userData.toggleFronts(),true);assert.equal(woodCloset.userData.toggleFronts(),false);woodCloset.userData.setLEDLevel(.5);
+applyHardwareFinish(woodCloset,'bronze');let walnutMetal=0;woodCloset.traverse(o=>{if(o.material?.userData.bathHardware){walnutMetal++;assert.equal(o.material.color.getHexString(),'765039');}});assert(walnutMetal>30);
+console.log('PASS: wood-inspired config 6 fits corrected room, preserves corner and aisle, with framed drawers and bronze hardware.');
