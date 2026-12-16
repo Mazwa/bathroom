@@ -35,7 +35,7 @@ export function createWalkInOne(configuration=1){
  fixedWall.userData.fixedExistingWall=true;
  box(g,'Extended return beside deeper back-left recess',[.028,2.46,c.backZ+.02-corner.backZ],[corner.maxX-.014,.418,(c.backZ+.02+corner.backZ)/2],paint);
  // Back-right fixed corner wall, facing the closet entrance (negative Z).
- if(configuration<5){
+ if(configuration<5||configuration===6){
  const mirrorWidth=20*.0254,mirrorHeight=66*.0254,mirrorX=-3.38,mirrorY=c.floor+.15+mirrorHeight/2;
  box(g,'Full-length closet mirror slim backing',[mirrorWidth+.018,mirrorHeight+.018,.008],[mirrorX,mirrorY,corner.frontZ-.009],metal);
  const fullMirror=new THREE.Mesh(new THREE.PlaneGeometry(mirrorWidth,mirrorHeight),new THREE.MeshBasicMaterial({color:'#91999d'}));

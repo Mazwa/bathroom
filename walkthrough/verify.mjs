@@ -407,7 +407,14 @@ let upperRails=0,crowns=0,shoeShelves=0;revisedWood.traverse(o=>{
  if(['Single upper hanging rail','Full-length upper hanging rail','Wall-mounted outward shirt pole'].includes(o.name)){upperRails++;const p=o.getWorldPosition(new THREE.Vector3());assert(p.y-revisedWood.position.y-(-.812)>1.90,'No low hanging rails');}
  if(o.name==='Ceiling crown upper molding'){crowns++;const b=new THREE.Box3().setFromObject(o);assert(Math.abs(b.max.y-1.635)<1e-6,'Crown meets ceiling underside');}
  if(o.name==='Lower shoe storage shelf')shoeShelves++;
-});assert.equal(upperRails,4);assert.equal(crowns,7);assert.equal(shoeShelves,8);
+});assert.equal(upperRails,4);assert.equal(crowns,8);assert.equal(shoeShelves,8);
 assert(revisedWood.userData.hamper);assert.equal(revisedWood.userData.hamper.userData.open,false);assert.equal(revisedWood.userData.hamper.userData.toggle(),true);assert.equal(revisedWood.userData.hamper.userData.toggle(),false);
 assert(revisedWood.getObjectByName('Dedicated outward worn-clothes hanging'));assert(revisedWood.userData.storagePlan.rearApproachMeters>.62);
 console.log('PASS: revised config 6 has ceiling-height cabinetry, two original cabinet positions, upper rails only, long hang, shoes and working hamper.');
+
+const refinedWood=createWalkInOne(6),referenceMirror=createWalkInOne(3).getObjectByName('Full-length gray mirror / back-right closet wall'),restoredMirror=refinedWood.getObjectByName('Full-length gray mirror / back-right closet wall');
+assert(restoredMirror.position.equals(referenceMirror.position));assert.equal(restoredMirror.rotation.y,referenceMirror.rotation.y);assert.deepEqual(restoredMirror.geometry.parameters,referenceMirror.geometry.parameters);assert(restoredMirror.material.isMeshBasicMaterial);
+assert(!refinedWood.getObjectByName('Ceiling-height storage door'));let topDividers=0,lLevels=0;refinedWood.traverse(o=>{if(o.name==='Open cabinet top cubby divider')topDividers++;if(o.name==='Continuous L-shaped walnut shelf')lLevels++;if(o.name==='Wood frame stile')assert.equal(o.geometry.parameters.width,.018);});assert.equal(topDividers,2);assert.equal(lLevels,7);
+const lWood=refinedWood.getObjectByName('Configuration 6 continuous L-shaped shelving');assert.equal(lWood.userData.bounds.front,1.20);assert.equal(lWood.userData.bounds.back,WALK_IN_1.backZ);assert(lWood.userData.bounds.left>FIXED_CLOSET_CORNER.maxX);assert(lWood.userData.bounds.returnAisle<WALK_IN_1.planLeftWallX-.35);
+assert(!refinedWood.getObjectByName('Wood inspiration recessed back shelves').children.some(o=>['Walnut ceiling-height stile','Slim walnut front stile'].includes(o.name)&&o.position.x<0),'Open shelf elbow has no partition');
+console.log('PASS: config6 has open top cubbies, slimmer frames, seven continuous L shelves, and original-position static mirror.');

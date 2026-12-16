@@ -14,18 +14,18 @@ export function addWoodInspiredCloset(room,c){
  function pull(g,y,width=.13){rail(g,'Bronze cabinet pull',[-width/2,y,.04],[width/2,y,.04],.004);for(const x of [-width/2,width/2])rail(g,'Cabinet pull foot',[x,y,.015],[x,y,.04],.003);}
  function framedFront(g,w,h,y,z,name){
   const front=new THREE.Group();front.name=name;front.position.set(0,y,z);g.add(front);fronts.push(front);
-  box(front,'Recessed wood panel',[w-.065,h-.055,.016],[0,0,0],inset);
-  for(const sign of [-1,1]){box(front,'Wood frame rail',[w,.027,.028],[0,sign*(h/2-.014),.006]);box(front,'Wood frame stile',[.028,h,.028],[sign*(w/2-.014),0,.006]);}
+  box(front,'Recessed wood panel',[w-.040,h-.036,.014],[0,0,0],inset);
+  for(const sign of [-1,1]){box(front,'Wood frame rail',[w,.018,.022],[0,sign*(h/2-.009),.004]);box(front,'Wood frame stile',[.018,h,.022],[sign*(w/2-.009),0,.004]);}
   pull(front,0,Math.min(.13,w-.06));return front;
  }
  function led(g,w,y,depth){box(g,'Warm illuminated upper shelf',[w-.06,.005,.012],[0,y,depth/2-.035],glow);const light=new THREE.RectAreaLight('#ffe2b6',65,w-.06,.018);light.position.set(0,y-.01,depth/2-.035);light.rotation.x=-Math.PI/2;g.add(light);lights.push(light);}
  function shell(w,depth,position,rotation,name,kind){
   const g=new THREE.Group();g.name=name;g.position.set(...position);g.rotation.y=rotation;g.userData={kind,widthMeters:w,depthMeters:depth,ceilingHeightMeters:top};room.add(g);
   box(g,'Walnut full-height cabinet backing',[w,top-.10,.018],[0,(top+.10)/2,-depth/2+.009]);
-  for(const sign of [-1,1]){box(g,'Walnut ceiling-height stile',[.028,top-.10,depth],[sign*(w/2-.014),(top+.10)/2,0]);box(g,'Traditional front pilaster',[.035,top-.10,.024],[sign*(w/2-.018),(top+.10)/2,depth/2+.006]);}
+  for(const sign of [-1,1]){box(g,'Walnut ceiling-height stile',[.019,top-.10,depth],[sign*(w/2-.0095),(top+.10)/2,0]);box(g,'Slim walnut front stile',[.022,top-.10,.016],[sign*(w/2-.011),(top+.10)/2,depth/2+.004]);}
   for(const y of [.2032,upperShelf])box(g,'Walnut structural shelf',[w-.035,.022,depth],[0,y,0]);
   box(g,'Recessed toe plinth',[w,.18,depth-.035],[0,.10,0]);
-  box(g,'Ceiling crown lower molding',[w+.012,.035,depth+.018],[0,top-.0475,0]);box(g,'Ceiling crown upper molding',[w+.024,.03,depth+.03],[0,top-.015,0]);
+  box(g,'Ceiling crown lower molding',[w+.008,.024,depth+.012],[0,top-.032,0]);box(g,'Ceiling crown upper molding',[w+.016,.020,depth+.020],[0,top-.010,0]);
   led(g,w,upperShelf-.022,depth);return g;
  }
  function pairedDoors(g,w,depth,bottom,end,name){
@@ -35,7 +35,7 @@ export function addWoodInspiredCloset(room,c){
  function tower(g,w,depth){
   let y=.2032;for(const height of [8.5,8.5,8.5,6,6].map(v=>v*inch)){box(g,'Wood drawer box',[w-.06,height-.025,depth-.04],[0,y+height/2,0]);framedFront(g,w-.046,height-.006,y+height/2,depth/2+.018,'Framed walnut drawer front');y+=height;}
   box(g,'Shelf above five drawers',[w-.04,.022,depth],[0,y+.011,0]);pairedDoors(g,w,depth,y+.025,upperShelf-.014,'Framed walnut upper cabinet door');
-  pairedDoors(g,w,depth,upperShelf+.015,top-.07,'Ceiling-height storage door');
+  box(g,'Open cabinet top cubby divider',[.019,top-.052-upperShelf,depth],[0,(upperShelf+top-.052)/2,0]);
  }
  function shirts(g,w){
   rail(g,'Single upper hanging rail',[-w/2+.04,railHeight,.06],[w/2-.04,railHeight,.06]);
@@ -63,12 +63,25 @@ export function addWoodInspiredCloset(room,c){
  const worn=createOutwardShirtRail(bMiddleWidth,d,1.92,wood,metal);worn.name='Dedicated outward worn-clothes hanging';bMiddle.add(worn);
  const bTower=sideBay('B','back-right cabinet',bRearStart,bTowerWidth,'drawer tower');tower(bTower,bTowerWidth,d);
  const backWidth=.90,backDepth=.32,back=shell(backWidth,backDepth,[-2.615,c.floor,c.backZ-backDepth/2],Math.PI,'Wood inspiration recessed back shelves','folded storage');
- for(const y of [.52,.86,1.20,1.54,1.86])box(back,'Rear folded-storage shelf',[backWidth-.045,.022,backDepth],[0,y,0]);
- box(back,'Upper cubby divider',[.022,top-upperShelf-.07,backDepth],[0,(upperShelf+top-.07)/2,0]);
+ // Continuous shelves turn along the plan-left wall to meet the long-hang bay.
+ // Remove the rear unit's elbow-side stile and base/top shelves so no partition blocks access.
+ for(const child of [...back.children])if(child.name==='Walnut structural shelf'||((child.name==='Walnut ceiling-height stile'||child.name==='Slim walnut front stile')&&child.position.x<0))back.remove(child);
+ const returnFront=aEnd,backFront=c.backZ-backDepth,returnWall=c.planLeftWallX,returnAisle=c.planLeftWallX-d;
+ const lGroup=new THREE.Group();lGroup.name='Configuration 6 continuous L-shaped shelving';room.add(lGroup);
+ lGroup.userData.bounds={left:-2.615-backWidth/2,right:returnWall,front:returnFront,back:c.backZ,elbowFront:backFront,returnAisle};
+ box(lGroup,'L return wall backing',[.018,top-.10,c.backZ-returnFront],[returnWall-.009,c.floor+(top+.10)/2,(returnFront+c.backZ)/2]);
+ box(lGroup,'L return ceiling crown lower',[.3676,.024,c.backZ-returnFront],[returnWall-d/2,c.floor+top-.032,(returnFront+c.backZ)/2]);
+ box(lGroup,'Ceiling crown upper molding',[.3756,.020,c.backZ-returnFront],[returnWall-d/2,c.floor+top-.010,(returnFront+c.backZ)/2]);
+ const outline=new THREE.Shape();outline.moveTo(-2.615-backWidth/2,backFront);outline.lineTo(returnAisle,backFront);outline.lineTo(returnAisle,returnFront);outline.lineTo(returnWall,returnFront);outline.lineTo(returnWall,c.backZ);outline.lineTo(-2.615-backWidth/2,c.backZ);outline.closePath();
+ const lGeometry=new THREE.ExtrudeGeometry(outline,{depth:.022,bevelEnabled:false,steps:1});lGeometry.rotateX(Math.PI/2);
+ for(const y of [.2032,.52,.86,1.20,1.54,1.86,upperShelf]){const shelf=new THREE.Mesh(lGeometry,wood);shelf.name='Continuous L-shaped walnut shelf';shelf.position.y=c.floor+y+.011;shelf.castShadow=shelf.receiveShadow=true;lGroup.add(shelf);}
+ box(back,'Upper cubby divider',[.019,top-upperShelf-.052,backDepth],[0,(upperShelf+top-.052)/2,0]);
+ const returnStrip=box(lGroup,'L shelving warm upper strip',[.012,.005,c.backZ-returnFront-.04],[returnAisle+.035,c.floor+upperShelf-.022,(returnFront+c.backZ)/2],glow);
+ const returnLight=new THREE.RectAreaLight('#ffe2b6',65,c.backZ-returnFront-.04,.018);returnLight.position.set(returnStrip.position.x,returnStrip.position.y-.01,returnStrip.position.z);returnLight.rotation.set(-Math.PI/2,0,Math.PI/2);lGroup.add(returnLight);lights.push(returnLight);
  const linen=new THREE.MeshStandardMaterial({color:'#d7c8b2',roughness:1});for(const y of [.86,1.20,1.54,1.86])for(let i=0;i<3;i++)box(back,'Folded linen on display',[.27,.035,.22],[-.20,y+.03+i*.038,0],linen);
  room.userData.setLEDLevel=value=>{const level=THREE.MathUtils.clamp(value,0,1.8);for(const light of lights)light.intensity=65*level;glow.emissiveIntensity=2*level;};
  let hidden=false;room.userData.toggleFronts=()=>{hidden=!hidden;for(const front of fronts)front.visible=!hidden;room.userData.frontsHidden=hidden;return hidden;};
  room.userData.aisleWidthMeters=c.rightX-c.leftX-2*d;
- room.userData.storagePlan={ceilingHeightMeters:top,leftCabinetWidthMeters:aTowerWidth,rightCabinetWidthMeters:bTowerWidth,longHangWidthMeters:longWidth,rearApproachMeters:c.backZ-backDepth-aEnd,lowestHangingRailMeters:1.92};
+ room.userData.storagePlan={ceilingHeightMeters:top,leftCabinetWidthMeters:aTowerWidth,rightCabinetWidthMeters:bTowerWidth,longHangWidthMeters:longWidth,rearApproachMeters:c.backZ-backDepth-aEnd,lowestHangingRailMeters:1.92,lShapedRearShelving:true};
  room.userData.inspiration='https://www.belladomicile.com/custom-closet-system-madison-wi';return room;
 }
