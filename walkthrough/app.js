@@ -52,7 +52,7 @@ function selectTub(option,showView=true){
  const tubs=remodel.getObjectByName('Selectable tub options');if(!tubs)return;
  tubs.userData.select(option);settings.tubOption=tubs.userData.selected;persist();
  for(let n=1;n<=6;n++)$('tubOption'+n).setAttribute('aria-pressed',String(n===settings.tubOption));
- $('tubOptionNote').textContent=['','Tub 1: current 47.25 x 27.55-inch tub.','Tub 2: current tub rotated 90 degrees.','Tub 3: same as Tub 1, shifted 7 inches right toward the end-window center.','Tub 4: current 47.25 x 27.55-inch tub angled across the corner between the walls.','Tub 5: oval concept, 52.25 x 31.55 inches, lengthwise in the same direction as Tub 1.','Tub 6: Signature Hardware Raksha, 60 x 30 x 34 inches; antique copper, integral seats, no drain supplied. Existing wall filler needs more reach for the broad rim.'][settings.tubOption];
+ $('tubOptionNote').textContent=['','Tub 1: current 47.25 x 27.55-inch tub.','Tub 2: current tub rotated 90 degrees.','Tub 3: same as Tub 1, shifted 7 inches right toward the end-window center.','Tub 4: current 47.25 x 27.55-inch tub angled across the corner between the walls.','Tub 5: oval concept, 52.25 x 31.55 inches, lengthwise in the same direction as Tub 1.','Tub 6: Signature Hardware Raksha, 60 x 30 x 34 inches, angled across the corner like Tub 4; antique copper, integral seats, no drain supplied. Filler position and reach need review for this diagonal placement.'][settings.tubOption];
  renderer.shadowMap.needsUpdate=true;if(showView)$('tubView').click();
 }
 for(let n=1;n<=6;n++)$('tubOption'+n).onclick=()=>selectTub(n);

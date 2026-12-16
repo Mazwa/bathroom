@@ -39,5 +39,9 @@ export function createRakshaTub(metersPerUnit=1){
  const overflow=new THREE.Mesh(new THREE.CircleGeometry(.022*s,40),hole);overflow.name='Raksha untrimmed overflow hole';overflow.rotation.y=Math.PI/2;overflow.position.set(-iw/2+.004*s,h-3.125*.0254*s,0);g.add(overflow);
  g.userData.dimensionsMeters={length:spec.length,width:spec.width,height:spec.height};g.userData.model='Signature Hardware Raksha 953284 / SH484137';g.userData.reference=product;
  g.userData.specification='https://signaturehdwr.a.bigcontent.io/v1/static/953284-raksha-ss-06-26-2025';g.userData.seatless=false;g.userData.finish='Antique Copper Patina';g.userData.configuration='No Tub Foam; Overflow Hole/No Drain';g.userData.fillerNeedsLongerReach=true;
- return g;
+ // Match Tub 4: long axis runs diagonally across the two corner walls.
+ g.rotation.y=Math.PI*7/4;g.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(g,true);
+ g.position.x+=-1.95+.05*s-bounds.min.x;g.position.z+=-2.955+.05*s-bounds.min.z;
+ g.userData.diagonalAcrossCorner=true;return g;
 }
