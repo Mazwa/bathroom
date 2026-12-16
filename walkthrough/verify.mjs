@@ -392,8 +392,22 @@ console.log('PASS: all closet shells gain eight inches at back-left recess; fixe
 const woodCloset=createWalkInOne(6);woodCloset.updateMatrixWorld(true);
 assert.equal(woodCloset.name,'Closet configuration 6 / wood inspiration');assert(woodCloset.getObjectByName('Extended return beside deeper back-left recess'));
 assert.equal(woodCloset.children.filter(o=>o.name.startsWith('Wood inspiration')).length,7);
-let framedDrawers=0;woodCloset.traverse(o=>{if(o.name==='Framed walnut drawer front')framedDrawers++;});assert.equal(framedDrawers,12);
-const rearWood=woodCloset.getObjectByName('Wood inspiration recessed back dresser'),rearWoodBox=new THREE.Box3().setFromObject(rearWood);assert(rearWoodBox.min.x>FIXED_CLOSET_CORNER.maxX);assert(rearWoodBox.max.z<WALK_IN_1.backZ+.03);
+let framedDrawers=0;woodCloset.traverse(o=>{if(o.name==='Framed walnut drawer front')framedDrawers++;});assert.equal(framedDrawers,10);
+const rearWood=woodCloset.getObjectByName('Wood inspiration recessed back shelves'),rearWoodBox=new THREE.Box3().setFromObject(rearWood);assert(rearWoodBox.min.x>FIXED_CLOSET_CORNER.maxX);assert(rearWoodBox.max.z<WALK_IN_1.backZ+.03);
 assert(woodCloset.userData.aisleWidthMeters>1.19);assert.equal(woodCloset.userData.toggleFronts(),true);assert.equal(woodCloset.userData.toggleFronts(),false);woodCloset.userData.setLEDLevel(.5);
 applyHardwareFinish(woodCloset,'bronze');let walnutMetal=0;woodCloset.traverse(o=>{if(o.material?.userData.bathHardware){walnutMetal++;assert.equal(o.material.color.getHexString(),'765039');}});assert(walnutMetal>30);
 console.log('PASS: wood-inspired config 6 fits corrected room, preserves corner and aisle, with framed drawers and bronze hardware.');
+
+const revisedWood=createWalkInOne(6);revisedWood.updateMatrixWorld(true);
+const originalCabinets=createWalkInOne(1).children.filter(o=>o.userData.kind==='drawer tower');
+const revisedCabinets=revisedWood.children.filter(o=>o.userData.kind==='drawer tower');assert.equal(revisedCabinets.length,2);
+for(let i=0;i<2;i++){assert(revisedCabinets[i].position.equals(originalCabinets[i].position));assert.equal(revisedCabinets[i].rotation.y,originalCabinets[i].rotation.y);}
+const longWood=revisedWood.getObjectByName('Wood inspiration narrow full-length hanging');assert(longWood.userData.clearHangingHeightMeters>1.85);assert.equal(longWood.userData.widthMeters,.40);
+let upperRails=0,crowns=0,shoeShelves=0;revisedWood.traverse(o=>{
+ if(['Single upper hanging rail','Full-length upper hanging rail','Wall-mounted outward shirt pole'].includes(o.name)){upperRails++;const p=o.getWorldPosition(new THREE.Vector3());assert(p.y-revisedWood.position.y-(-.812)>1.90,'No low hanging rails');}
+ if(o.name==='Ceiling crown upper molding'){crowns++;const b=new THREE.Box3().setFromObject(o);assert(Math.abs(b.max.y-1.635)<1e-6,'Crown meets ceiling underside');}
+ if(o.name==='Lower shoe storage shelf')shoeShelves++;
+});assert.equal(upperRails,4);assert.equal(crowns,7);assert.equal(shoeShelves,8);
+assert(revisedWood.userData.hamper);assert.equal(revisedWood.userData.hamper.userData.open,false);assert.equal(revisedWood.userData.hamper.userData.toggle(),true);assert.equal(revisedWood.userData.hamper.userData.toggle(),false);
+assert(revisedWood.getObjectByName('Dedicated outward worn-clothes hanging'));assert(revisedWood.userData.storagePlan.rearApproachMeters>.62);
+console.log('PASS: revised config 6 has ceiling-height cabinetry, two original cabinet positions, upper rails only, long hang, shoes and working hamper.');
