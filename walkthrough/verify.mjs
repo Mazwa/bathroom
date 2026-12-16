@@ -343,7 +343,7 @@ const {applyHardwareFinish}=await import('./hardware-finish.js');
 const finishGroup=new THREE.Group();finishGroup.add(createSpaFixtures(),createFixedShowerheads(),createTubOptions(),createTubFiller(),createShowerControl(),createBlueTowelRack(),createHangingRobe(),createSauna());
 const hardwareMaterials=new Set();finishGroup.traverse(o=>{if(o.material?.userData.bathHardware)hardwareMaterials.add(o.material);});
 for(const group of finishGroup.children){let tagged=false;group.traverse(o=>{if(o.material?.userData.bathHardware)tagged=true;});assert(tagged,group.name+' has finishable hardware');}
-assert.equal(hardwareMaterials.size,13);
+assert.equal(hardwareMaterials.size,14);
 const originalFinishes=[...hardwareMaterials].map(m=>[m,m.color.getHex(),m.roughness,m.metalness]);
 applyHardwareFinish(finishGroup,'bronze');for(const m of hardwareMaterials)assert.equal(m.color.getHexString(),'765039');
 applyHardwareFinish(finishGroup,'chrome');for(const [m,c,r,metal]of originalFinishes){assert.equal(m.color.getHex(),c);assert.equal(m.roughness,r);assert.equal(m.metalness,metal);}
@@ -425,3 +425,16 @@ const copperOption=createRakshaTub(),copperMaterial=copperOption.getObjectByName
 tubOptions.userData.select(6);assert.equal(tubOptions.children.filter(t=>t.visible).length,1);assert.equal(tubOptions.children.find(t=>t.visible).userData.tubOption,6);tubOptions.userData.select(1);
 const fillerPoint=getTubFillerLayout(),copperBounds=new THREE.Box3().setFromObject(copperOption,true);assert(copperOption.userData.fillerNeedsLongerReach);assert(copperOption.userData.diagonalAcrossCorner);assert.equal(copperOption.rotation.y,createSoakingTub(1,4).rotation.y);assert(copperBounds.max.z<-1.46,'Diagonal Raksha stays within modeled wet-floor front edge');
 console.log('PASS: Raksha option matches 60x30x34-inch extents, twin seats and no-drain openings, fits diagonally across corner like Tub4, preserves copper finish and flags filler review.');
+const {createOfuroNanoTub,OFURO_NANO}=await import('./ofuro-nano-tub.js');
+for(const scale of [1,1.15]){
+ const t=createSoakingTub(scale,6);t.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(t,true),v=b.getSize(new THREE.Vector3());
+ assert.equal(t.userData.model,'Aquatica True Ofuro Nano');assert.equal(t.rotation.y,createSoakingTub(scale,1).rotation.y);assert(t.userData.lowerEndTowardWindow);assert.equal(t.userData.lowerEndWorldDirection,'-Z');
+ assert(Math.abs(v.x*scale-OFURO_NANO.width)<.001);assert(Math.abs(v.z*scale-OFURO_NANO.length)<.001);assert(Math.abs(v.y*scale-OFURO_NANO.height)<.001);
+ assert(Math.abs(b.min.x-(-1.95+.05/scale))<.001);assert(Math.abs(b.min.z-(-2.955+.05/scale))<.001);assert(b.max.x<getFixtureLayout().halfWall.left);assert(b.max.z<-1.46);
+ const shell=t.getObjectByName('Ofuro Nano hollow matte white sculpted shell');assert([...shell.geometry.attributes.normal.array].every(Number.isFinite));
+ const p=shell.geometry.attributes.position;let near=-Infinity,far=-Infinity;for(let i=0;i<p.count;i++){if(p.getZ(i)<-.4/scale)near=Math.max(near,p.getY(i));if(p.getZ(i)>.4/scale)far=Math.max(far,p.getY(i));}assert(far-near>.12/scale,'Lower end faces window; raised backrest faces room');
+ const seat=t.getObjectByName('Ofuro Nano integral raised seat / away from window');assert(seat);const sb=new THREE.Box3().setFromObject(seat,true);assert(sb.min.z>t.position.z,'Seat is at raised room-facing end');
+ const finish=shell.material.color.getHex();applyHardwareFinish(t,'bronze');assert.equal(shell.material.color.getHex(),finish);assert(t.userData.fillerNeedsHeightAndReachReview);
+}
+console.log('PASS: replacement Tub6 Ofuro Nano dimensions, lengthwise orientation, lower end toward window, seat, clearances and white finish.');
+

@@ -1,10 +1,10 @@
-import {createRakshaTub} from './raksha-tub.js';
+import {createOfuroNanoTub} from './ofuro-nano-tub.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {getSpaLayout,MOKLEBA_TUB} from './fixtures.js';
 
 export function createSoakingTub(metersPerUnit=1,option=1){
- if(option===6)return createRakshaTub(metersPerUnit);
+ if(option===6)return createOfuroNanoTub(metersPerUnit);
  const s=1/metersPerUnit,spec=option===5?{...MOKLEBA_TUB,length:MOKLEBA_TUB.length+5*.0254,width:MOKLEBA_TUB.width+4*.0254,baseLength:MOKLEBA_TUB.baseLength+5*.0254,baseWidth:MOKLEBA_TUB.baseWidth+4*.0254,basinLength:MOKLEBA_TUB.basinLength+5*.0254,basinWidth:MOKLEBA_TUB.basinWidth+4*.0254}:MOKLEBA_TUB;
  const layout={...getSpaLayout(metersPerUnit).tub,width:spec.width*s,length:spec.length*s};
  const angle=(option===1||option===3||option===5)?0:option===4?Math.PI*7/4:Math.PI/2;
