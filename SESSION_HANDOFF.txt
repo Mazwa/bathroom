@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-16: Revision69 adds Tub6 Signature Hardware Raksha953284/SH484137 copper60x30x34in, same lengthwise direction asTub1. raksha-tub.js: capsule double-wall shell, hammered copper texture, twin8in seats, centered drain opening/overflow hole, No Tub Foam-No Drain. Copper remains copper under bronze selector. Fixed filler is short for broad rim; UI note flags reach. DefaultTub1 preserved; URL tubOption=6 supported. Full checks/Pages build passed. Snapshot69 includes5carried-forward reference PNGs. Publish per standing instruction.
+
 Latest update 2026-12-16: Revision68 refines Config6: top small doors replaced by open cubbies (main upper doors and10lower drawers retained), slimmer framing/crown;7continuous L-shaped shelves wrap corrected back-left recess and left-wall return toz1.20. No elbow divider. Restore same20x66in static full-length mirror asConfig3 on fixed back-right wall via shared shell condition. Hamper/shoes/longhang/worn rail retained. Full checks/Pages build passed. Snapshot walkthrough/versions/68-config6-open-cubbies-l-shelves/ includes5carried-forward references; publish per standing instruction.
 
 Latest update 2026-12-16: Revision 67 revises Config6 (same UI option): ceiling-height walnut cabinetry/crown at y1.635, cabinets front-left/back-right positioned/sized as Config1, each5drawers+paired doors+ceiling storage. No lower hanging rods. Left-middle upper shirts/lower shoes, left-rear400mm narrow full-length bay, right-front upper shirts/lower shoes, right-middle lower tilt-out hamper+outward upper worn-clothes rail. Rear folded shelves approach623.2mm. Plan walkthrough/CONFIG6_PLAN.md. Full checks/Pages build passed; snapshot67 includes5 carried-forward references. Publish per standing instruction.
@@ -123,6 +125,7 @@ VISUAL QA / TOOLS
 Native computer-use via mcp__cua_repl only for browser interaction. Browser access host unavailable last session; use native Chrome app. Last Chrome window id525748 (refresh inventory if needed). Current tab above revision49preview was visibly loaded and inspected. Current screenshot context may reset between sessions. Read relevant skill if needed. Don't use Playwright/CDP outside CUA.
 CUA activity needs standalone commentary ::browser-complete{title="Past-tense short title"} before non-CUA tool or final. Fresh AX state required after user input. Screenshots/AX can show state one call behind; scan load can take20-40sec. Don't fight active user navigation.
 Last view showed wider rear storage, bins/shoes/linens, gray mirror on right, shortened side run and fixed cabinet towers. Checks passed. No remaining required actions.
+
 
 
 

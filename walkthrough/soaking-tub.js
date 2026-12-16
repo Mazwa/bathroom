@@ -1,8 +1,10 @@
+import {createRakshaTub} from './raksha-tub.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {getSpaLayout,MOKLEBA_TUB} from './fixtures.js';
 
 export function createSoakingTub(metersPerUnit=1,option=1){
+ if(option===6)return createRakshaTub(metersPerUnit);
  const s=1/metersPerUnit,spec=option===5?{...MOKLEBA_TUB,length:MOKLEBA_TUB.length+5*.0254,width:MOKLEBA_TUB.width+4*.0254,baseLength:MOKLEBA_TUB.baseLength+5*.0254,baseWidth:MOKLEBA_TUB.baseWidth+4*.0254,basinLength:MOKLEBA_TUB.basinLength+5*.0254,basinWidth:MOKLEBA_TUB.basinWidth+4*.0254}:MOKLEBA_TUB;
  const layout={...getSpaLayout(metersPerUnit).tub,width:spec.width*s,length:spec.length*s};
  const angle=(option===1||option===3||option===5)?0:option===4?Math.PI*7/4:Math.PI/2;
@@ -58,7 +60,7 @@ export function createCleanTubCeiling(){
 
 export function createTubOptions(metersPerUnit=1){
  const g=new THREE.Group();g.name='Selectable tub options';
- for(let option=1;option<=5;option++)g.add(createSoakingTub(metersPerUnit,option));
- g.userData.select=option=>{const selected=[1,2,3,4,5].includes(Number(option))?Number(option):1;for(const tub of g.children)tub.visible=tub.userData.tubOption===selected;g.userData.selected=selected;};
+ for(let option=1;option<=6;option++)g.add(createSoakingTub(metersPerUnit,option));
+ g.userData.select=option=>{const selected=[1,2,3,4,5,6].includes(Number(option))?Number(option):1;for(const tub of g.children)tub.visible=tub.userData.tubOption===selected;g.userData.selected=selected;};
  g.userData.select(1);return g;
 }
