@@ -1,3 +1,4 @@
 Revision70 rotates existing Tub6 Raksha across corner exactly like Tub4 (rotationY7pi/4). Nominal60x30x34in dimensions unchanged. Precise geometry bounds repositioned with50mm gap to both corner walls; diagonal capsule footprint about51.2in each direction, clears halfwall and remains behind modeled wetfloorfront z-1.46. Fixed filler position retained; UI notes position/reach review for diagonal placement. Full npm checks and Pages build passed. Five PNGs are carried-forward concept references, not current renders.
 Visually inspected diagonal copper tub in Chrome.
 Pages workflow now waits for uploaded artifact metadata and uses attempt-specific names after transient GitHub artifact discovery failures.
+Publishing uses verified REST artifact ID and existing workflow OIDC identity, bypassing inconsistent deploy-pages artifact service discovery.
