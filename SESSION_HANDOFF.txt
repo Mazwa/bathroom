@@ -2,6 +2,8 @@ BATHROOM REMODEL SESSION HANDOFF
 Saved 2026-12-08. Read this file and AGENTS.md before continuing.
 
 CURRENT STATE / NEXT SESSION
+Latest update 2026-12-16: Revision72 shifts Tub6 Ofuro Nano1.5in right (+X) away from faucet wall. Side clearance88.1mm;50mm end clearance and orientation unchanged. Source ofuro-nano-tub.js; checks at two scales and Pages build passed. Snapshot walkthrough/versions/72-ofuro-shift-right/ has5carried-forward concept references. Publish per standing instruction.
+
 Latest update 2026-12-16: Revision71 REPLACES Tub6 with Aquatica True Ofuro Nano matte white48.75x31.25x37.25in, same long-axisZ asTub1. Lower/shorter-height end toward window(-Z); raised backrest/seat toward room(+Z). New ofuro-nano-tub.js approximates manufacturer drawing (PDF in snapshot71), shell/seat/drain/overflow; bronze selector affects metal only. Fixed filler unchanged, UI flags height/reach review. Full checks/build passed; inspected in Chrome. Snapshot walkthrough/versions/71-aquatica-ofuro-nano/ has5carried-forward concept reference PNGs. Opening defaults3/1/bronze retained. Publish per standing instruction.
 
 Latest update 2026-12-16: Revision70 rotates Tub6 Raksha diagonally ACROSS corner likeTub4 (7pi/4), precise bounds placed50mm from both walls. Product dimensions unchanged60x30x34in; capsule bbox about51.2in square. Clears halfwall and wetfloorfront in model. Filler remains fixed, position/reach review flagged in UI. Full checks and Pages build passed. Snapshot walkthrough/versions/70-diagonal-raksha-tub/ has5carried-forward references. Publish per standing instruction.

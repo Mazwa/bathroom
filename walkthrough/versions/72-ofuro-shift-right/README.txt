@@ -1,0 +1,1 @@
+Revision72 moves Tub6 Aquatica Ofuro Nano exactly1.5 inches in +X away from fixed faucet wall. Side clearance now88.1mm; window clearance50mm, dimensions and orientation unchanged. Full geometry checks and Pages build passed. Five carried-forward PNGs are concept references, NOT current renders.

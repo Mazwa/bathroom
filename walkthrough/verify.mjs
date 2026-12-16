@@ -430,7 +430,7 @@ for(const scale of [1,1.15]){
  const t=createSoakingTub(scale,6);t.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(t,true),v=b.getSize(new THREE.Vector3());
  assert.equal(t.userData.model,'Aquatica True Ofuro Nano');assert.equal(t.rotation.y,createSoakingTub(scale,1).rotation.y);assert(t.userData.lowerEndTowardWindow);assert.equal(t.userData.lowerEndWorldDirection,'-Z');
  assert(Math.abs(v.x*scale-OFURO_NANO.width)<.001);assert(Math.abs(v.z*scale-OFURO_NANO.length)<.001);assert(Math.abs(v.y*scale-OFURO_NANO.height)<.001);
- assert(Math.abs(b.min.x-(-1.95+.05/scale))<.001);assert(Math.abs(b.min.z-(-2.955+.05/scale))<.001);assert(b.max.x<getFixtureLayout().halfWall.left);assert(b.max.z<-1.46);
+ assert(Math.abs(b.min.x-(-1.95+(.05+1.5*.0254)/scale))<.001);assert(Math.abs(b.min.z-(-2.955+.05/scale))<.001);assert(b.max.x<getFixtureLayout().halfWall.left);assert(b.max.z<-1.46);
  const shell=t.getObjectByName('Ofuro Nano hollow matte white sculpted shell');assert([...shell.geometry.attributes.normal.array].every(Number.isFinite));
  const p=shell.geometry.attributes.position;let near=-Infinity,far=-Infinity;for(let i=0;i<p.count;i++){if(p.getZ(i)<-.4/scale)near=Math.max(near,p.getY(i));if(p.getZ(i)>.4/scale)far=Math.max(far,p.getY(i));}assert(far-near>.12/scale,'Lower end faces window; raised backrest faces room');
  const seat=t.getObjectByName('Ofuro Nano integral raised seat / away from window');assert(seat);const sb=new THREE.Box3().setFromObject(seat,true);assert(sb.min.z>t.position.z,'Seat is at raised room-facing end');

@@ -4,7 +4,7 @@ export const OFURO_NANO={length:48.75*.0254,width:31.25*.0254,height:37.25*.0254
 function capsule(w,l){const r=w/2,z=l/2-r,p=new THREE.Shape();p.moveTo(r,z);p.absarc(0,z,r,0,Math.PI,false);p.lineTo(-r,-z);p.absarc(0,-z,r,Math.PI,2*Math.PI,false);p.lineTo(r,z);return p;}
 export function createOfuroNanoTub(metersPerUnit=1){
  const s=1/metersPerUnit,d=OFURO_NANO,w=d.width*s,l=d.length*s,h=d.height*s,low=d.lowHeight*s,iw=d.insideWidth*s,il=d.insideLength*s,fy=3.25*.0254*s;
- const g=new THREE.Group();g.name='Tub 6 / Aquatica True Ofuro Nano white';g.position.set(-1.95+.05*s+w/2,-.812,-2.955+.05*s+l/2);
+ const g=new THREE.Group();g.name='Tub 6 / Aquatica True Ofuro Nano white';g.position.set(-1.95+(.05+1.5*.0254)*s+w/2,-.812,-2.955+.05*s+l/2);
  const white=new THREE.MeshStandardMaterial({color:'#f6f5f0',roughness:.36,metalness:0}),metal=new THREE.MeshStandardMaterial({color:'#ccd0d1',roughness:.2,metalness:1});metal.userData.bathHardware=true;
  // The raised backrest is +Z, away from the window. Lower rim is -Z toward window.
  const rimY=z=>{const t=THREE.MathUtils.clamp((z/l-.02)*3,0,1);return low+(h-low)*t*t*(3-2*t);};
